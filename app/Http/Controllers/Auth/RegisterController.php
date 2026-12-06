@@ -60,7 +60,7 @@ class RegisterController extends Controller
                     $user,
                     $bonus,
                     'bonus',
-                    'Welcome bonus for joining '.Setting::get('site_name', 'BetZone')
+                    'Welcome bonus for joining '.Setting::get('site_name', 'Joshexch')
                 );
             }
 
@@ -71,6 +71,6 @@ class RegisterController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('dashboard')
-            ->with('success', 'Welcome to '.Setting::get('site_name', 'BetZone').'! Your account is ready.');
+            ->with('success', 'Welcome to '.Setting::get('site_name', 'Joshexch').'! Your account is ready.');
     }
 }

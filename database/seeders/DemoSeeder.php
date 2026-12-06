@@ -35,7 +35,7 @@ class DemoSeeder extends Seeder
     private function seedSettings(): void
     {
         $values = [
-            'site_name' => 'BetZone',
+            'site_name' => 'Joshexch',
             'tagline' => 'Live sports. Real odds. Instant payouts.',
             'currency' => '₹',
             'min_stake' => '100',

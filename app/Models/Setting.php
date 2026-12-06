@@ -12,14 +12,14 @@ class Setting extends Model
     protected static ?array $cache = null;
 
     public const DEFAULTS = [
-        'site_name' => 'BetZone',
+        'site_name' => 'Joshexch',
         'tagline' => 'Sports Betting Exchange',
         'currency' => '₹',
         'min_stake' => '100',
         'max_stake' => '100000',
         'signup_bonus' => '500',
         'support_email' => 'support@betzone.test',
-        'announcement' => 'Welcome to BetZone — live sports betting with instant wallet payouts.',
+        'announcement' => 'Welcome to Joshexch — live sports betting with instant wallet payouts.',
         'odds_auto_move' => '1',
         'min_deposit' => '500',
         'min_withdrawal' => '100',

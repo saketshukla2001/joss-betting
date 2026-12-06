@@ -15,7 +15,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ $siteSettings['panel_primary'] ?? '#1e6b1e' }}">
     <title>@yield('title', 'Dashboard') · {{ $siteSettings['site_name'] }} Admin</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%231e6b1e%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2236%22 fill=%22%23ffffff%22>B</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%231e6b1e%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2236%22 fill=%22%23ffffff%22>J</text></svg>">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261115">
     <link rel="stylesheet" href="{{ asset('css/admin-classic.css') }}?v=20261206c">
     @php
@@ -40,8 +40,8 @@
     <aside class="admin-sidebar" id="admin-sidebar">
         <div class="admin-sidebar__brand">
             <a class="brand" href="{{ route('admin.dashboard') }}">
-                <span class="brand__mark">B</span>
-                <span class="brand__text">Bet<span>Zone</span></span>
+                <span class="brand__mark">J</span>
+                <span class="brand__text">Josh<span>exch</span></span>
             </a>
             <button class="icon-btn admin-sidebar__close" id="admin-sidebar-close" type="button" aria-label="Close menu">×</button>
         </div>

@@ -22,8 +22,8 @@
     <header class="topbar">
         <div class="container topbar__inner">
             <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteSettings['site_name'] }} home">
-                <span class="brand__mark">B</span>
-                <span class="brand__text">Bet<span>Zone</span></span>
+                <span class="brand__mark">J</span>
+                <span class="brand__text">Josh<span>exch</span></span>
             </a>
 
             <nav class="nav" aria-label="Main navigation">
@@ -118,8 +118,8 @@
             <div class="footer__grid">
                 <div>
                     <a class="brand" href="{{ route('home') }}">
-                        <span class="brand__mark">B</span>
-                        <span class="brand__text">Bet<span>Zone</span></span>
+                        <span class="brand__mark">J</span>
+                        <span class="brand__text">Josh<span>exch</span></span>
                     </a>
                     <p class="mt-14">{{ $siteSettings['tagline'] }}. Built as a fully working Laravel + MySQL sportsbook demo — no casino, no matka, just sports markets.</p>
                     <div class="responsible">18+ · PLAY RESPONSIBLY</div>

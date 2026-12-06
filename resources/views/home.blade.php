@@ -141,7 +141,7 @@
 
         <div class="section-head">
             <div>
-                <h2>Why BetZone</h2>
+                <h2>Why {{ $siteSettings['site_name'] }}</h2>
                 <p>A sportsbook built around fast markets and clean money movement.</p>
             </div>
         </div>
@@ -182,7 +182,7 @@
                     <a class="btn btn--primary btn--lg" href="{{ route('admin.dashboard') }}">Open admin panel</a>
                 @endif
             @else
-                <a class="btn btn--primary btn--lg" href="{{ route('register') }}">Join BetZone</a>
+                <a class="btn btn--primary btn--lg" href="{{ route('register') }}">Join {{ $siteSettings['site_name'] }}</a>
             @endauth
         </div>
     </div>

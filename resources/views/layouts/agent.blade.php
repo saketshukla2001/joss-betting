@@ -39,8 +39,8 @@
     <aside class="admin-sidebar" id="admin-sidebar">
         <div class="admin-sidebar__brand">
             <a class="brand" href="{{ route('agent.dashboard') }}">
-                <span class="brand__mark">B</span>
-                <span class="brand__text">Bet<span>Zone</span></span>
+                <span class="brand__mark">J</span>
+                <span class="brand__text">Josh<span>exch</span></span>
             </a>
             <button class="icon-btn admin-sidebar__close" id="admin-sidebar-close" type="button" aria-label="Close menu">×</button>
         </div>

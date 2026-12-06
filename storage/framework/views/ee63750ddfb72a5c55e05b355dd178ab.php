@@ -140,7 +140,7 @@
 
         <div class="section-head">
             <div>
-                <h2>Why BetZone</h2>
+                <h2>Why <?php echo e($siteSettings['site_name']); ?></h2>
                 <p>A sportsbook built around fast markets and clean money movement.</p>
             </div>
         </div>
@@ -181,7 +181,7 @@
                     <a class="btn btn--primary btn--lg" href="<?php echo e(route('admin.dashboard')); ?>">Open admin panel</a>
                 <?php endif; ?>
             <?php else: ?>
-                <a class="btn btn--primary btn--lg" href="<?php echo e(route('register')); ?>">Join BetZone</a>
+                <a class="btn btn--primary btn--lg" href="<?php echo e(route('register')); ?>">Join <?php echo e($siteSettings['site_name']); ?></a>
             <?php endif; ?>
         </div>
     </div>

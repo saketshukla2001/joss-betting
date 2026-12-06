@@ -1,4 +1,4 @@
-@php $siteName = $siteSettings['site_name'] ?? 'BetZone'; @endphp
+@php $siteName = $siteSettings['site_name'] ?? 'Joshexch'; @endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,15 +7,15 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#070b12">
     <title>@yield('title', 'Sign in') · {{ $siteName }}</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23c9ff45%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2236%22 fill=%22%23132000%22>B</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23c9ff45%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2236%22 fill=%22%23132000%22>J</text></svg>">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261113">
 </head>
 <body>
 <div class="auth-shell">
     <aside class="auth-brand">
         <a class="brand" href="{{ route('home') }}">
-            <span class="brand__mark">B</span>
-            <span class="brand__text">Bet<span>Zone</span></span>
+            <span class="brand__mark">J</span>
+            <span class="brand__text">Josh<span>exch</span></span>
         </a>
 
         <div class="auth-brand__hero">
