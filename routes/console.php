@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('cricket:markets')->everyMinute()->withoutOverlapping();
+Schedule::command('cricket:api-sync')->everyMinute()->withoutOverlapping();

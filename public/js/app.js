@@ -100,12 +100,36 @@
   });
 
   /* Copy helpers */
+  function copyText(value) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(value);
+    }
+
+    const area = document.createElement('textarea');
+    area.value = value;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+
   $$('[data-copy]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const value = button.dataset.copy;
+    button.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const value = button.dataset.copy || '';
+      if (!value.trim()) {
+        toast(button.dataset.copyEmpty || 'Nothing to copy', 'error');
+        return;
+      }
       try {
-        await navigator.clipboard.writeText(value);
-        toast('Copied to clipboard');
+        await copyText(value);
+        toast('Copied');
       } catch (error) {
         toast('Could not copy', 'error');
       }

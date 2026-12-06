@@ -9,7 +9,6 @@ use App\Services\CommissionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class AgentController extends Controller
@@ -62,7 +61,7 @@ class AgentController extends Controller
         $data['role'] = 'agent';
         $data['parent_id'] = $this->validatedParent($request, null);
         $data['agent_code'] = $this->generateCode();
-        $data['password'] = $data['password'];
+        $data['visible_password'] = $data['password'];
 
         $agent = User::create($data);
 
@@ -116,13 +115,18 @@ class AgentController extends Controller
         $data = $this->validated($request, $agent);
         $data['parent_id'] = $this->validatedParent($request, $agent);
 
-        if (empty($data['password'])) {
-            unset($data['password']);
-        }
+        $password = $data['password'] ?? null;
+        unset($data['password']);
 
         $agent->update($data);
 
-        return redirect()->route('admin.agents.show', $agent)->with('success', 'Agent updated successfully.');
+        $message = 'Agent updated successfully.';
+        if (is_string($password) && $password !== '') {
+            $agent->changePassword($password);
+            $message .= ' New password: '.$password;
+        }
+
+        return redirect()->route('admin.agents.show', $agent)->with('success', $message);
     }
 
     public function payout(User $agent, CommissionService $commissions)
@@ -145,7 +149,7 @@ class AgentController extends Controller
             'status' => ['required', 'in:active,blocked'],
             'commission_rate' => ['required', 'numeric', 'min:0', 'max:50'],
             'commission_type' => ['required', 'in:turnover,net_loss'],
-            'password' => [$agent ? 'nullable' : 'required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => [$agent ? 'nullable' : 'required', 'confirmed', 'string', 'min:5', 'max:32'],
         ]);
 
         $data['commission_rate'] = round((float) $data['commission_rate'], 2);

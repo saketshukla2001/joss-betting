@@ -164,6 +164,7 @@ class CricketController extends Controller
                 'cricket_discovery_ttl' => setting('cricket_discovery_ttl', '120'),
                 'live_stale_hours' => setting('live_stale_hours', '6'),
                 'legacy_opencricket_enabled' => setting('legacy_opencricket_enabled', '0'),
+                'cricket_api_cricket_enabled' => setting('cricket_api_cricket_enabled', '1'),
             ],
             'configured' => count(app(CricketBoard::class)->matchIds()),
         ]);
@@ -180,7 +181,7 @@ class CricketController extends Controller
             'live_stale_hours' => ['required', 'integer', 'min:0', 'max:168'],
         ]);
 
-        foreach (['cricket_feed_enabled', 'cricket_board_enabled', 'cricket_discovery_mode', 'legacy_opencricket_enabled'] as $flag) {
+        foreach (['cricket_feed_enabled', 'cricket_board_enabled', 'cricket_discovery_mode', 'legacy_opencricket_enabled', 'cricket_api_cricket_enabled'] as $flag) {
             Setting::set($flag, $request->boolean($flag) ? '1' : '0');
         }
 

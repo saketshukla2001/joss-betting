@@ -78,11 +78,11 @@
                 <div class="form-grid">
                     <div class="field">
                         <label for="password">Password {{ $editing ? '(leave blank to keep)' : '' }}</label>
-                        <input class="input" id="password" name="password" type="password" autocomplete="new-password" {{ $editing ? '' : 'required' }}>
+                        <input class="input" id="password" name="password" type="text" minlength="5" maxlength="32" autocomplete="off" {{ $editing ? '' : 'required' }}>
                     </div>
                     <div class="field">
                         <label for="password_confirmation">Confirm password</label>
-                        <input class="input" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" {{ $editing ? '' : 'required' }}>
+                        <input class="input" id="password_confirmation" name="password_confirmation" type="text" minlength="5" maxlength="32" autocomplete="off" {{ $editing ? '' : 'required' }}>
                     </div>
                 </div>
 

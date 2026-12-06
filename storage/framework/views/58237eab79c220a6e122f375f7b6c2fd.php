@@ -61,7 +61,7 @@
                             <td>
                                 <div class="row-tools">
                                     <button class="share-toggle partnership-toggle" type="button" data-partnership="<?php echo e(json_encode($partnerships[$user->id])); ?>" aria-label="Partnership details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button>
-                                    <button class="hierarchy-menu-toggle" type="button" data-popup-toggle="<?php echo e($popupId); ?>" aria-label="Actions">⋮</button>
+                                    <button class="hierarchy-menu-toggle" type="button" data-popup-toggle="<?php echo e($popupId); ?>" aria-label="Actions" aria-expanded="false"><svg class="hierarchy-menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
                                     <input class="row-checkbox" type="checkbox" value="<?php echo e($user->id); ?>" aria-label="Select <?php echo e($user->username); ?>">
                                 </div>
                             </td>
@@ -74,7 +74,7 @@
                             </td>
                             <td><?php echo e($user->parent ? $user->parent->agent_code.' ('.$user->parent->name.')' : '—'); ?></td>
                             <td class="nowrap"><?php echo e(strtoupper($user->created_at->format('d-M-Y'))); ?></td>
-                            <td>******</td>
+                            <td class="mono"><?php echo e($user->visible_password ?: '******'); ?></td>
                             <?php if($level !== 'client_master'): ?>
                                 <td><?php echo e(rtrim(rtrim(number_format($user->share_percent, 2), '0'), '.')); ?> %</td>
                             <?php endif; ?>
@@ -93,7 +93,7 @@
                             </td>
                         </tr>
 
-                        <tr class="popup-row"><td colspan="12"><div class="row-popup" id="<?php echo e($popupId); ?>">
+                        <tr class="popup-row"><td colspan="12"><div class="row-popup" id="<?php echo e($popupId); ?>"><div class="row-popup__body">
                             <a href="<?php echo e(route('admin.hierarchy.cash', [$level, $user, 'direction' => 'deposit'])); ?>">DEPOSIT</a>
                             <a href="<?php echo e(route('admin.hierarchy.cash', [$level, $user, 'direction' => 'withdraw'])); ?>">WITHDRAW</a>
                             <a href="<?php echo e(route('admin.hierarchy.login-report', [$level, $user])); ?>">LOGIN REPORT</a>
@@ -111,10 +111,8 @@
                                 <a href="<?php echo e(route('admin.access.edit', $user)); ?>">PANEL ACCESS</a>
                             <?php endif; ?>
                             <a href="<?php echo e(route('admin.hierarchy.statement', [$level, $user])); ?>">STATEMENT</a>
-                            <form method="POST" action="<?php echo e(route('admin.hierarchy.reset-password', [$level, $user])); ?>" data-confirm="Reset password for <?php echo e($user->username); ?>?">
-                                <?php echo csrf_field(); ?>
-                                <button type="submit">RESET PASSWORD</button>
-                            </form>
+                            <button type="button" data-reset-password data-username="<?php echo e($user->username); ?>" data-action="<?php echo e(route('admin.hierarchy.reset-password', [$level, $user])); ?>">RESET PASSWORD</button>
+                            <?php echo $__env->make('partials.copy-login-actions', ['account' => $user], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                             <?php if($level === 'agent_master'): ?>
                                 <a href="<?php echo e(route('admin.comm-report.index', ['agent' => $user->username])); ?>">AGENT COMMISSION REPORT</a>
                             <?php endif; ?>
@@ -123,7 +121,7 @@
                                 <?php echo method_field('DELETE'); ?>
                                 <button type="submit" class="danger">DELETE</button>
                             </form>
-                        </div></td></tr>
+                        </div></div></td></tr>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
                         <tr><td colspan="12"><div class="no-data"><span>NO DATA</span></div></td></tr>
                     <?php endif; ?>
@@ -147,6 +145,8 @@
             </div>
         </div>
     </div>
+
+    <?php echo $__env->make('partials.password-reset-dialog', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startPush('scripts'); ?>
@@ -156,6 +156,10 @@
 
     function closePopups() {
         popups.forEach(function (popup) { popup.classList.remove('open'); });
+        document.querySelectorAll('[data-popup-toggle]').forEach(function (button) {
+            button.classList.remove('open');
+            button.setAttribute('aria-expanded', 'false');
+        });
     }
 
     document.querySelectorAll('[data-popup-toggle]').forEach(function (button) {
@@ -165,9 +169,13 @@
             var open = popup.classList.contains('open');
             closePopups();
             if (open) return;
+            button.classList.add('open');
+            button.setAttribute('aria-expanded', 'true');
             var rect = button.getBoundingClientRect();
+            var top = Math.min(rect.bottom + 4, Math.max(8, window.innerHeight - 320));
             popup.style.left = Math.min(rect.left, window.innerWidth - 230) + 'px';
-            popup.style.top = Math.min(rect.bottom + 4, window.innerHeight - 360) + 'px';
+            popup.style.top = top + 'px';
+            popup.querySelector('.row-popup__body').style.maxHeight = Math.max(160, window.innerHeight - top - 8) + 'px';
             popup.classList.add('open');
         });
     });

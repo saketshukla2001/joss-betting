@@ -60,6 +60,7 @@
         <div class="admin-card__body">
             <p>Cricbuzz {{ ($providers['cricbuzz']['configured'] ?? false) ? 'is configured' : 'is not configured' }}. Rate-limit responses recorded: {{ $providers['cricbuzz']['rate_limits'] ?? 0 }}. Last failure: {{ $providers['cricbuzz']['last_failure']['status'] ?? 'none' }}.</p>
             <p>Sportmonks {{ ($providers['sportmonks']['configured'] ?? false) ? 'is configured' : 'is not configured' }}. Its current client supplies innings totals, not a ball-by-ball feed, unless a fixture payload includes a ball list.</p>
+            <p>API-Cricket {{ ($providers['api_cricket']['configured'] ?? false) ? 'is configured' : 'is not configured' }} and {{ ($providers['api_cricket']['enabled'] ?? false) ? 'sync is on' : 'sync is off' }}. Livescore is polled at most once a minute. Commentary is stored from the documented comment fields, and markets still settle from the verified innings total. Rate-limit responses recorded: {{ $providers['api_cricket']['rate_limits'] ?? 0 }}. Last failure: {{ $providers['api_cricket']['last_failure']['code'] ?? 'none' }}.</p>
             <p>Six and next-ball markets stay off until a real ball list is present. Demo matches are labelled LIVE DEMO and cannot take real-money bets.</p>
         </div>
     </div>

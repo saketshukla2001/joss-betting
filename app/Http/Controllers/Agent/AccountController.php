@@ -49,7 +49,7 @@ class AccountController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
         ]);
 
-        $request->user()->update(['password' => $data['password']]);
+        $request->user()->changePassword($data['password']);
         $request->session()->regenerate();
 
         OperationLog::record(

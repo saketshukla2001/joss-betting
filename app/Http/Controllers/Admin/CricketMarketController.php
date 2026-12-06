@@ -132,6 +132,7 @@ class CricketMarketController extends Controller
                     'configured' => app(SportmonksCricketService::class)->isConfigured(),
                     'ball_by_ball' => false,
                 ],
+                'api_cricket' => app(\App\Services\Cricket\ApiCricketClient::class)->health(),
             ],
         ]);
     }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\Cricket\CricbuzzCricketService;
 use App\Services\Cricket\CricketBoard;
 use App\Services\Cricket\Demo\DemoMatchSimulator;
+use App\Services\Cricket\Providers\ApiCricketProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -60,7 +61,7 @@ class CricketLiveController extends Controller
         }
 
         return response()
-            ->json($this->withDemoCards($payload) + ['refresh_limited' => $limited])
+            ->json($this->withApiCricketCards($this->withDemoCards($payload)) + ['refresh_limited' => $limited])
             ->header('Cache-Control', 'no-store');
     }
 
@@ -88,6 +89,37 @@ class CricketLiveController extends Controller
 
         $payload['live'] = array_merge($demoLive, $live);
         $payload['results'] = array_merge($demoResults, $results);
+
+        return $payload;
+    }
+
+    /**
+     * Stored API-Cricket cards. The board read does not call the provider.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    private function withApiCricketCards(array $payload): array
+    {
+        $live = is_array($payload['live'] ?? null) ? $payload['live'] : [];
+        $upcoming = is_array($payload['upcoming'] ?? null) ? $payload['upcoming'] : [];
+        $results = is_array($payload['results'] ?? null) ? $payload['results'] : [];
+
+        foreach (app(ApiCricketProvider::class)->cards() as $row) {
+            $kind = $row['kind'] ?? 'live';
+
+            if ($kind === 'result') {
+                $results[] = $row;
+            } elseif ($kind === 'upcoming') {
+                $upcoming[] = $row;
+            } else {
+                $live[] = $row;
+            }
+        }
+
+        $payload['live'] = $live;
+        $payload['upcoming'] = $upcoming;
+        $payload['results'] = $results;
 
         return $payload;
     }

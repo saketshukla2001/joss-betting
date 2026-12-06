@@ -6,6 +6,7 @@ use App\Models\CricketMarketRule;
 use App\Models\CricketMatchControl;
 use App\Services\Cricket\CricketBoard;
 use App\Services\Cricket\Demo\DemoMatchSimulator;
+use App\Services\Cricket\Providers\ApiCricketProvider;
 use App\Services\Cricket\Providers\SportmonksCricketProvider;
 use App\Support\PlayState;
 use Illuminate\Support\Facades\Cache;
@@ -60,10 +61,21 @@ final class CricketMarketCycle
                 }
             }
 
+            $apiResults = [];
+
+            foreach (app(ApiCricketProvider::class)->rows() as $row) {
+                if (($row['kind'] ?? '') === 'result') {
+                    $apiResults[] = $row;
+                } elseif (($row['kind'] ?? '') === 'live') {
+                    $rows[] = $row;
+                }
+            }
+
             $states = [];
 
             $this->index($rows, $states, true);
             $this->index(is_array($payload['results'] ?? null) ? $payload['results'] : [], $states, false);
+            $this->index($apiResults, $states, false);
 
             if ($this->due()) {
                 foreach ($states as $state) {

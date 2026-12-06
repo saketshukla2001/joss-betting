@@ -81,4 +81,17 @@ return [
         'cricket_timeout' => (int) env('SPORTMONKS_CRICKET_TIMEOUT', 10),
     ],
 
+    'api_cricket' => [
+        'key' => env('API_CRICKET_API_KEY'),
+        'base_url' => env('API_CRICKET_BASE_URL', 'https://apiv2.api-cricket.com/cricket/'),
+        // Documented client timeouts are 30s overall and 5s to connect.
+        // The docs do not publish a request quota, so polling stays at one
+        // livescore call per minute and one events call every five minutes.
+        'timeout' => (int) env('API_CRICKET_TIMEOUT', 30),
+        'connect_timeout' => (int) env('API_CRICKET_CONNECT_TIMEOUT', 5),
+        'poll_seconds' => (int) env('API_CRICKET_POLL_SECONDS', 50),
+        'events_seconds' => (int) env('API_CRICKET_EVENTS_SECONDS', 300),
+        'backoff_seconds' => (int) env('API_CRICKET_BACKOFF_SECONDS', 300),
+    ],
+
 ];

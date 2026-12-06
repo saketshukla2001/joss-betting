@@ -25,7 +25,7 @@
 
 @once
     @push('scripts')
-        <script src="{{ asset('js/cricket-live.js') }}?v=3" defer></script>
+        <script src="{{ asset('js/cricket-live.js') }}?v=5" defer></script>
     @endpush
 @endonce
 @endif

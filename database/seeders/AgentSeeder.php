@@ -18,7 +18,7 @@ class AgentSeeder extends Seeder
             'name' => 'MAU NP',
             'reference' => 'Mau NP',
             'agent_code' => 'SAD88852',
-            'share_percent' => 95,
+            'share_percent' => 100,
             'company_share_percent' => 5,
             'commission_rate' => 2,
             'session_commission_percent' => 3,

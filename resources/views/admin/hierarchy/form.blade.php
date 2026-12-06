@@ -33,11 +33,11 @@
                     </div>
 
                     <div class="field">
-                        <label for="password">PASSWORD<span class="req">*</span></label>
+                        <label for="password">PASSWORD @if($editing)<span class="hint">(optional)</span>@else<span class="req">*</span>@endif</label>
                         @if($editing)
-                            <input class="input" id="password" name="password" type="text" placeholder="Leave blank to keep current password" autocomplete="off">
+                            <input class="input" id="password" name="password" type="text" minlength="5" maxlength="32" placeholder="Leave blank to keep current password" autocomplete="off">
                         @else
-                            <input class="input" id="password" name="password" type="text" value="{{ old('password', $suggestedPassword) }}" required autocomplete="off">
+                            <input class="input" id="password" name="password" type="text" minlength="5" maxlength="32" value="{{ old('password', $suggestedPassword) }}" required autocomplete="off">
                         @endif
                     </div>
                 </div>

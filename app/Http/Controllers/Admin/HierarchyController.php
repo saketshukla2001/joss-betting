@@ -88,6 +88,7 @@ class HierarchyController extends Controller
             'email' => $username.'@betzone.local',
             'reference' => $data['reference'],
             'password' => $data['password'],
+            'visible_password' => $data['password'],
             'role' => $config['role'],
             'status' => 'active',
             'parent_id' => $request->user()->id,
@@ -152,17 +153,24 @@ class HierarchyController extends Controller
 
         $data = $this->validated($request, $user, $config);
         unset($data['coins']);
-
-        if (empty($data['password'])) {
-            unset($data['password']);
-        }
+        $password = $data['password'] ?? null;
+        unset($data['password']);
 
         $user->update($data);
 
+        if (is_string($password) && $password !== '') {
+            $user->changePassword($password);
+        }
+
         OperationLog::record('ACCOUNT UPDATED', 'ACCOUNT '.$user->name.' ('.$user->username.') UPDATED BY ['.$request->user()->agent_code.','.$request->user()->name.']', $request->user());
 
+        $message = $config['label'].' updated.';
+        if (is_string($password) && $password !== '') {
+            $message .= ' New password: '.$password;
+        }
+
         return redirect()->route('admin.hierarchy.show', [$level, $user])
-            ->with('success', $config['label'].' updated.');
+            ->with('success', $message);
     }
 
     public function limits(Request $request, string $level)
@@ -299,17 +307,24 @@ class HierarchyController extends Controller
         return back()->with('success', $user->username.' is now '.$user->status.'.');
     }
 
-    public function resetPassword(string $level, User $user)
+    public function resetPassword(Request $request, string $level, User $user)
     {
         $config = Hierarchy::get($level);
         abort_unless($user->role === $config['role'], 404);
 
-        $password = Str::upper(Str::random(5));
-        $user->update(['password' => $password]);
+        $data = $request->validate([
+            'password' => ['nullable', 'string', 'min:5', 'max:32'],
+        ]);
 
-        OperationLog::record('PASSWORD HAS BEEN CHANGED', 'PASSWORD RESET FOR '.$user->username.' BY ['.request()->user()->agent_code.','.request()->user()->name.']', request()->user());
+        $password = (isset($data['password']) && $data['password'] !== '')
+            ? $data['password']
+            : $this->suggestedPassword();
 
-        return back()->with('success', 'New password for '.$user->username.' is: '.$password);
+        $user->changePassword($password);
+
+        OperationLog::record('PASSWORD HAS BEEN CHANGED', 'PASSWORD RESET FOR '.$user->username.' BY ['.$request->user()->agent_code.','.$request->user()->name.']', $request->user());
+
+        return back()->with('success', 'Password updated for '.$user->username.'. New password: '.$password);
     }
 
     public function destroy(string $level, User $user)
@@ -394,7 +409,7 @@ class HierarchyController extends Controller
             'session_commission_percent' => ['required', 'numeric', 'min:0', 'max:100'],
             'casino_commission_percent' => ['required', 'numeric', 'min:0', 'max:100'],
             'matka_commission_percent' => ['required', 'numeric', 'min:0', 'max:100'],
-            'password' => [$user ? 'nullable' : 'required', 'string', 'min:5', 'max:20'],
+            'password' => [$user ? 'nullable' : 'required', 'string', 'min:5', 'max:32'],
         ]);
 
         foreach (['share_percent', 'commission_rate', 'session_commission_percent', 'casino_commission_percent', 'matka_commission_percent'] as $field) {
@@ -433,9 +448,12 @@ class HierarchyController extends Controller
 
     private function suggestedPassword(): string
     {
-        do {
-            $password = Str::upper(Str::random(5));
-        } while (strlen($password) < 5);
+        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $password = '';
+
+        for ($i = 0; $i < 6; $i++) {
+            $password .= $chars[random_int(0, strlen($chars) - 1)];
+        }
 
         return $password;
     }

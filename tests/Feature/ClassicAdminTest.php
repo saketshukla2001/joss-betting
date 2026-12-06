@@ -252,7 +252,9 @@ class ClassicAdminTest extends TestCase
         $this->actingAs($admin)->get('/admin/details/mini_master')->assertOk()
             ->assertSee('DEPOSIT')->assertSee('WITHDRAW')->assertSee('LOGIN REPORT')
             ->assertSee('ACCOUNT OPERATIONS')->assertSee('BLOCK ACTIONS')->assertSee('STATEMENT')
-            ->assertSee('RESET PASSWORD');
+            ->assertSee('RESET PASSWORD')
+            ->assertSee('COPY LOGIN LINK')->assertSee('COPY PASSWORD')
+            ->assertSee('COPY EMAIL')->assertSee('COPY ALL');
 
         $this->actingAs($admin)->post("/admin/details/mini_master/{$mini->id}/cash", [
             'direction' => 'deposit', 'amount' => 500, 'note' => 'Test deposit',

@@ -177,7 +177,7 @@ final class MarketPublisher
 
         if (! $match && $provider !== 'demo') {
             $match = MatchGame::query()
-                ->whereIn('provider', ['cricbuzz', 'sportmonks'])
+                ->whereIn('provider', ['cricbuzz', 'sportmonks', 'api_cricket'])
                 ->where('provider', '!=', $provider)
                 ->where('start_time', '>=', now()->subDays(6))
                 ->lockForUpdate()

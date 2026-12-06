@@ -80,6 +80,7 @@ class UserController extends Controller
                 'role' => $data['role'],
                 'status' => $data['status'],
                 'password' => $data['password'],
+                'visible_password' => $data['password'],
                 'parent_id' => $data['role'] === 'client' ? ($data['parent_id'] ?? null) : null,
             ]);
 
@@ -174,12 +175,12 @@ class UserController extends Controller
     public function resetPassword(Request $request, User $user)
     {
         $data = $request->validate([
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => ['required', 'confirmed', 'string', 'min:5', 'max:32'],
         ]);
 
-        $user->update(['password' => $data['password']]);
+        $user->changePassword($data['password']);
 
-        return back()->with('success', 'Password reset for '.$user->username.'.');
+        return back()->with('success', 'Password updated for '.$user->username.'. New password: '.$data['password']);
     }
 
     public function toggleStatus(User $user)

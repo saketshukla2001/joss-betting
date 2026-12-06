@@ -71,8 +71,12 @@
                     </div>
                 </section>
 
-                @if(in_array($match->provider, ['cricbuzz', 'demo'], true))
+                @if(in_array($match->provider, ['cricbuzz', 'demo', 'api_cricket'], true))
                     @include('partials.cricket-market-live', ['match' => $match])
+                @endif
+
+                @if($match->provider === 'api_cricket' && ! empty($apiScore))
+                    @include('partials.api-cricket-score', ['score' => $apiScore])
                 @endif
 
                 <div class="section-head">

@@ -69,8 +69,12 @@
                     </div>
                 </section>
 
-                <?php if(in_array($match->provider, ['cricbuzz', 'demo'], true)): ?>
+                <?php if(in_array($match->provider, ['cricbuzz', 'demo', 'api_cricket'], true)): ?>
                     <?php echo $__env->make('partials.cricket-market-live', ['match' => $match], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                <?php endif; ?>
+
+                <?php if($match->provider === 'api_cricket' && ! empty($apiScore)): ?>
+                    <?php echo $__env->make('partials.api-cricket-score', ['score' => $apiScore], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                 <?php endif; ?>
 
                 <div class="section-head">

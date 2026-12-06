@@ -16,7 +16,7 @@
     <title>@yield('title', 'Panel') · {{ $siteSettings['site_name'] }}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='64' rx='10' fill='%231e6b1e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-weight='900' font-size='36' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261118">
-    <link rel="stylesheet" href="{{ asset('css/admin-classic.css') }}?v=20261118">
+    <link rel="stylesheet" href="{{ asset('css/admin-classic.css') }}?v=20261204">
     @php
         $theme = function (string $key, string $fallback) use ($siteSettings) {
             $value = $siteSettings[$key] ?? '';
@@ -195,7 +195,7 @@
 <script>
 window.BETZONE = { authenticated: true, canBet: true, isAdmin: false, csrf: @json(csrf_token()) };
 </script>
-<script src="{{ asset('js/app.js') }}?v=20261118" defer></script>
+<script src="{{ asset('js/app.js') }}?v=20261204" defer></script>
 @stack('scripts')
 </body>
 </html>

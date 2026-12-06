@@ -80,7 +80,7 @@ class HierarchyController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:80'],
             'reference' => ['required', 'string', 'max:120'],
-            'password' => ['required', 'string', 'min:5', 'max:20'],
+            'password' => ['required', 'string', 'min:5', 'max:32'],
             'coins' => ['nullable', 'numeric', 'min:0', 'max:1000000000'],
             'my_share_percent' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'my_commission_type' => ['nullable', 'in:bet_by_bet,net_loss'],
@@ -160,6 +160,7 @@ class HierarchyController extends Controller
                 'email' => $username.'@betzone.local',
                 'reference' => $data['reference'],
                 'password' => $password,
+                'visible_password' => $password,
                 'role' => $config['role'],
                 'status' => 'active',
                 'parent_id' => $actor->id,
@@ -217,7 +218,7 @@ class HierarchyController extends Controller
             'username' => ['required', 'string', 'min:4', 'max:20', 'alpha_dash', Rule::unique('users', 'username')->ignore($user->id)],
             'email' => ['required', 'email', 'max:120', Rule::unique('users', 'email')->ignore($user->id)],
             'reference' => ['required', 'string', 'max:120'],
-            'password' => ['nullable', 'string', 'min:5', 'max:20'],
+            'password' => ['nullable', 'string', 'min:5', 'max:32'],
             'coins' => ['required', 'numeric', 'min:0', 'max:1000000000'],
             'status' => ['required', 'in:active,inactive,blocked'],
             'share_percent' => [$isClient ? 'nullable' : 'required', 'numeric', 'min:0', 'max:100'],
@@ -287,16 +288,37 @@ class HierarchyController extends Controller
                 'matka_commission_percent' => $matka,
             ];
 
-            if (! empty($data['password'])) {
-                $payload['password'] = $data['password'];
-            }
-
             $user->update($payload);
+
+            if (! empty($data['password'])) {
+                $user->changePassword($data['password']);
+            }
         });
 
         OperationLog::record('ACCOUNT UPDATED', 'ACCOUNT '.$user->username.' UPDATED BY '.$actor->username, $actor);
 
-        return redirect()->route('agent.hierarchy.index')->with('success', $config['label'].' updated successfully.');
+        $message = $config['label'].' updated successfully.';
+        if (! empty($data['password'])) {
+            $message .= ' New password: '.$data['password'];
+        }
+
+        return redirect()->route('agent.hierarchy.index')->with('success', $message);
+    }
+
+    public function resetPassword(Request $request, User $user)
+    {
+        $actor = $request->user();
+        abort_unless(in_array($user->id, $actor->downlineIds(), true), 403);
+
+        $data = $request->validate([
+            'password' => ['required', 'string', 'min:5', 'max:32'],
+        ]);
+
+        $user->changePassword($data['password']);
+
+        OperationLog::record('PASSWORD HAS BEEN CHANGED', 'PASSWORD RESET FOR '.$user->username.' BY '.$actor->username, $actor);
+
+        return back()->with('success', 'Password updated for '.$user->username.'. New password: '.$data['password']);
     }
 
     private function configForRole(string $role): array

@@ -20,6 +20,7 @@ class User extends Authenticatable
         'phone',
         'reference',
         'password',
+        'visible_password',
         'role',
         'status',
         'balance',
@@ -39,6 +40,7 @@ class User extends Authenticatable
 
     protected $hidden = [
         'password',
+        'visible_password',
         'remember_token',
     ];
 
@@ -129,6 +131,17 @@ class User extends Authenticatable
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    /**
+     * Store a new login password and keep the plain value for the admin list.
+     */
+    public function changePassword(string $plain): void
+    {
+        $this->password = $plain;
+        $this->visible_password = $plain;
+        $this->remember_token = Str::random(60);
+        $this->save();
     }
 
     /**

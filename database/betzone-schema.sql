@@ -350,7 +350,7 @@ CREATE TABLE `users` (
   `username` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `agent_code` varchar(24) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `commission_balance` decimal(14,2) NOT NULL DEFAULT '0.00',
-  `share_percent` decimal(6,2) NOT NULL DEFAULT '95.00',
+  `share_percent` decimal(6,2) NOT NULL DEFAULT '100.00',
   `company_share_percent` decimal(6,2) NOT NULL DEFAULT '5.00',
   `session_commission_percent` decimal(6,2) NOT NULL DEFAULT '3.00',
   `casino_commission_percent` decimal(6,2) NOT NULL DEFAULT '2.00',

@@ -7,6 +7,7 @@ use App\Models\MatchGame;
 use App\Services\Cricket\CricketBoard;
 use App\Services\Cricket\Demo\DemoMatchSimulator;
 use App\Services\Cricket\Markets\MatchStateFactory;
+use App\Services\Cricket\Providers\ApiCricketProvider;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -29,6 +30,11 @@ class CricketMarketFeedController extends Controller
             $groups[$row['kind'] ?? 'live'][] = $row;
         }
 
+        foreach (app(ApiCricketProvider::class)->cards() as $row) {
+            $kind = $row['kind'] ?? 'live';
+            $groups[$kind === 'result' ? 'results' : ($kind === 'upcoming' ? 'upcoming' : 'live')][] = $row;
+        }
+
         foreach ($groups as $rows) {
             foreach ($rows as $row) {
                 if (! is_array($row) || ! isset($row['id'])) {
@@ -36,14 +42,21 @@ class CricketMarketFeedController extends Controller
                 }
 
                 $state = $states->fromBoardRow($row);
+                $shown = null;
+
+                if ($state === null && ($row['provider'] ?? '') === 'api_cricket' && is_array($row['innings'] ?? null) && $row['innings'] !== []) {
+                    $shown = $row['innings'][array_key_last($row['innings'])];
+                    $shown = is_array($shown) ? $shown : null;
+                }
+
                 $scores[(string) $row['id']] = $state ?? [
                     'label' => $row['label'] ?? null,
                     'status_raw' => $row['status_raw'] ?? ($row['status'] ?? null),
-                    'runs' => null,
-                    'wickets' => null,
-                    'overs' => null,
+                    'runs' => $shown['runs'] ?? null,
+                    'wickets' => $shown['wickets'] ?? null,
+                    'overs' => $shown['overs'] ?? null,
                     'innings' => null,
-                    'batting_team' => null,
+                    'batting_team' => $row['batting_team'] ?? null,
                     'stale' => (bool) ($row['stale'] ?? true),
                 ];
             }

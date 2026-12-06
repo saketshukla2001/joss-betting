@@ -130,6 +130,7 @@ Route::middleware(['auth', 'active', 'agent'])->prefix('agent')->name('agent.')-
     Route::get('hierarchy', [HierarchyController::class, 'index'])->middleware('panel.module:network')->name('hierarchy.index');
     Route::get('hierarchy/create', [HierarchyController::class, 'create'])->middleware('panel.module:create')->name('hierarchy.create');
     Route::post('hierarchy', [HierarchyController::class, 'store'])->middleware('panel.module:create')->name('hierarchy.store');
+    Route::post('hierarchy/{user}/reset-password', [HierarchyController::class, 'resetPassword'])->middleware(['panel.module:network', 'panel.module:create'])->name('hierarchy.reset-password');
     Route::get('hierarchy/{user}/edit', [HierarchyController::class, 'edit'])->middleware(['panel.module:network', 'panel.module:create'])->name('hierarchy.edit');
     Route::put('hierarchy/{user}', [HierarchyController::class, 'update'])->middleware(['panel.module:network', 'panel.module:create'])->name('hierarchy.update');
 

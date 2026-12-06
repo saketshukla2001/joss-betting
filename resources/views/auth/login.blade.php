@@ -38,28 +38,30 @@
         <div class="auth-switch">New to {{ $siteSettings['site_name'] }}? <a href="{{ route('register') }}">Create an account</a></div>
     </div>
 
-    <div class="demo-creds">
-        <div class="demo-creds__title">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-            Demo credentials
+    @if(app()->environment('local'))
+        <div class="demo-creds">
+            <div class="demo-creds__title">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+                Demo credentials
+            </div>
+            <div class="demo-row">
+                <span>Client · <code>demo</code> / <code>Client@12345</code></span>
+                <button type="button" data-fill-username="demo" data-fill-password="Client@12345">Use</button>
+            </div>
+            <div class="demo-row">
+                <span>Admin · <code>admin</code> / <code>Admin@12345</code></span>
+                <button type="button" data-fill-username="admin" data-fill-password="Admin@12345">Use</button>
+            </div>
+            <div class="demo-row">
+                <span>Agent · <code>agent1</code> / <code>Agent@12345</code></span>
+                <button type="button" data-fill-username="agent1" data-fill-password="Agent@12345">Use</button>
+            </div>
+            <div class="demo-row">
+                <span>Agent · <code>agent2</code> / <code>Agent2@12345</code></span>
+                <button type="button" data-fill-username="agent2" data-fill-password="Agent2@12345">Use</button>
+            </div>
         </div>
-        <div class="demo-row">
-            <span>Client · <code>demo</code> / <code>Client@12345</code></span>
-            <button type="button" data-fill-username="demo" data-fill-password="Client@12345">Use</button>
-        </div>
-        <div class="demo-row">
-            <span>Admin · <code>admin</code> / <code>Admin@12345</code></span>
-            <button type="button" data-fill-username="admin" data-fill-password="Admin@12345">Use</button>
-        </div>
-        <div class="demo-row">
-            <span>Agent · <code>agent1</code> / <code>Agent@12345</code></span>
-            <button type="button" data-fill-username="agent1" data-fill-password="Agent@12345">Use</button>
-        </div>
-        <div class="demo-row">
-            <span>Agent · <code>agent2</code> / <code>Agent2@12345</code></span>
-            <button type="button" data-fill-username="agent2" data-fill-password="Agent2@12345">Use</button>
-        </div>
-    </div>
+    @endif
 
     <p class="text-center mt-14"><a class="text-muted" href="{{ route('home') }}" style="font-size:.78rem">← Back to sportsbook</a></p>
 @endsection

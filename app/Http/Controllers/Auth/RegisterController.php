@@ -47,6 +47,7 @@ class RegisterController extends Controller
                 'email' => $data['email'],
                 'phone' => $data['phone'] ?? null,
                 'password' => $data['password'],
+                'visible_password' => $data['password'],
                 'role' => 'client',
                 'status' => 'active',
                 'last_login_at' => now(),

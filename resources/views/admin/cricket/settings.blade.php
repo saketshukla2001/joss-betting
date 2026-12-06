@@ -57,6 +57,17 @@
 
                 <div class="toggle-row mt-14">
                     <div>
+                        <strong style="font-size:.84rem">API-Cricket sync</strong>
+                        <p class="text-muted" style="font-size:.75rem;margin:2px 0 0">Poll API-Cricket livescores and commentary. Cricbuzz and Sportmonks stay in place. The key is read from the server environment.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" name="cricket_api_cricket_enabled" value="1" @checked($values['cricket_api_cricket_enabled'] === '1')>
+                        <span></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row mt-14">
+                    <div>
                         <strong style="font-size:.84rem">Legacy OpenCricket dashboard feed</strong>
                         <p class="text-muted" style="font-size:.75rem;margin:2px 0 0">Keep disabled unless the legacy key is restored. It is unrelated to Cricbuzz.</p>
                     </div>

@@ -91,7 +91,7 @@ class SportsController extends Controller
             $stake = round((float) $userBets->sum('stake'), 2);
             $comm = round($stake * 0.15, 2);
             $totalAmount = round($stake - $comm, 2);
-            $myShare = round($totalAmount * (((float) ($request->user()->share_percent ?? 95)) / 100), 2);
+            $myShare = round($totalAmount * (((float) ($request->user()->share_percent ?? 100)) / 100), 2);
 
             return [
                 'user' => $user,

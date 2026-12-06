@@ -79,7 +79,11 @@
                                 <td>{{ number_format($member->session_commission_percent, 2) }}%</td>
                                 <td class="mono">{{ number_format($member->balance, 2) }}</td>
                                 <td><span class="badge {{ $member->status === 'active' ? 'badge--success' : 'badge--danger' }}">{{ strtoupper($member->status) }}</span></td>
-                                <td><a class="btn btn--outline btn--sm" href="{{ route('agent.hierarchy.edit', $member) }}">Edit</a></td>
+                                <td>
+                                    <a class="btn btn--outline btn--sm" href="{{ route('agent.hierarchy.edit', $member) }}">Edit</a>
+                                    <button class="btn btn--ghost btn--sm" type="button" data-reset-password data-username="{{ $member->username }}" data-action="{{ route('agent.hierarchy.reset-password', $member) }}">Reset password</button>
+                                    @include('partials.copy-login-actions', ['account' => $member, 'stacked' => true])
+                                </td>
                             </tr>
                         @empty
                             <tr><td colspan="11"><div class="empty"><strong>No downline yet</strong><p>Create the first account in your downline.</p></div></td></tr>
@@ -89,6 +93,8 @@
             </div>
         </div>
     </div>
+
+    @include('partials.password-reset-dialog')
 @endsection
 
 @push('head')

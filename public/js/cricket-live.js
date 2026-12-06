@@ -78,6 +78,36 @@
       body.appendChild(el('p', 'cricket-status', 'Score not started yet.'));
     }
 
+    if (match.batting_team) {
+      body.appendChild(el('p', 'cricket-status', 'Batting ' + match.batting_team + (match.bowling_team ? ' · Bowling ' + match.bowling_team : '')));
+    }
+
+    if (match.current_over) {
+      body.appendChild(el('p', 'cricket-status', 'Over ' + match.current_over + (match.current_ball ? ' · ball ' + match.current_ball : '')));
+    }
+
+    var commentary = Array.isArray(match.commentary) ? match.commentary.slice(0, 3) : [];
+
+    commentary.forEach(function (line) {
+      if (line) {
+        body.appendChild(el('p', 'cricket-status', line));
+      }
+    });
+
+    if (match.latest_wicket && match.latest_wicket.score) {
+      var wicket = 'Wicket ' + match.latest_wicket.score;
+
+      if (match.latest_wicket.fall) {
+        wicket += ' · ' + match.latest_wicket.fall;
+      }
+
+      body.appendChild(el('p', 'cricket-status', wicket));
+    }
+
+    if (match.extras_text) {
+      body.appendChild(el('p', 'cricket-status', 'Extras ' + match.extras_text));
+    }
+
     if (match.status || match.status_label) {
       var statusLine = el('p', 'cricket-status');
       statusLine.appendChild(el('strong', null, match.status_label || match.status || '—'));
@@ -117,7 +147,7 @@
 
     foot.appendChild(metaLeft);
 
-    var link = el('a', null, 'Scorecard →');
+    var link = el('a', null, match.provider === 'api_cricket' ? 'Score & bet →' : 'Scorecard →');
     link.href = match.url || '#';
     foot.appendChild(link);
     card.appendChild(foot);

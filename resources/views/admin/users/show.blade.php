@@ -88,15 +88,15 @@
                     <div class="form-grid">
                         <div class="field">
                             <label for="password">New password</label>
-                            <input class="input" id="password" name="password" type="password" required autocomplete="new-password">
+                            <input class="input" id="password" name="password" type="text" minlength="5" maxlength="32" required autocomplete="off">
                         </div>
                         <div class="field">
                             <label for="password_confirmation">Confirm</label>
-                            <input class="input" id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password">
+                            <input class="input" id="password_confirmation" name="password_confirmation" type="text" minlength="5" maxlength="32" required autocomplete="off">
                         </div>
                     </div>
                     <button class="btn btn--dark btn--sm" type="submit">Reset password</button>
-                    <p class="hint mt-8">The player will need the new password for their next sign-in.</p>
+                    <p class="hint mt-8">5 to 32 characters. This replaces the login password immediately.</p>
                 </form>
             </div>
         </div>
