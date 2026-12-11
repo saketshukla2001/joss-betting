@@ -1,3 +1,5 @@
+<?php $__env->startSection('page-title', 'My Bets'); ?>
+
 <?php $__env->startSection('title', 'My bets'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -109,4 +111,4 @@
     </div>
 <?php $__env->stopSection(); ?>
 
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/bets/index.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.client', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/bets/index.blade.php ENDPATH**/ ?>

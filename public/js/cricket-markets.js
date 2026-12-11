@@ -14,24 +14,38 @@
 
     if (score && match) {
       var line = '';
+      var hasScore = match.runs !== null && match.runs !== undefined;
 
-      if (match.batting_team) {
-        line += match.batting_team + ' ';
-      }
+      if (hasScore) {
+        if (match.batting_team) {
+          line += match.batting_team + ' ';
+        }
 
-      if (match.runs !== null && match.runs !== undefined) {
         line += match.runs + '/' + (match.wickets === null || match.wickets === undefined ? '—' : match.wickets);
+
+        if (match.overs) {
+          line += ' (' + match.overs + ')';
+        }
+
+        if (match.stale) {
+          line += ' · stale cache';
+        }
+      } else if (match.home_final || match.away_final) {
+        // The provider publishes per-team totals even when no verified innings
+        // is available. Display them as-is; they never drive settlement.
+        if (match.home_final) {
+          line += (match.home_team || 'Home') + ' ' + match.home_final;
+        }
+
+        if (match.away_final) {
+          line += (line ? ' · ' : '') + (match.away_team || 'Away') + ' ' + match.away_final;
+        }
+      } else {
+        // Upcoming match, or nothing published yet.
+        line = match.status || 'Not started';
       }
 
-      if (match.overs) {
-        line += ' (' + match.overs + ')';
-      }
-
-      if (match.stale) {
-        line += (line ? ' · ' : '') + 'stale cache';
-      }
-
-      score.textContent = line || 'Cached score unavailable';
+      score.textContent = line;
     }
 
     if (status && match) {

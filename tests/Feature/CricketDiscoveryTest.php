@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Setting;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
@@ -29,6 +30,15 @@ class CricketDiscoveryTest extends TestCase
         Config::set('services.cricbuzz.base_url', 'https://cricbuzz-cricket.p.rapidapi.com');
         Config::set('services.cricbuzz.throttle_ms', 0);
         Config::set('services.cricbuzz.retry_backoff_ms', 0);
+
+        $this->actingAs(User::create([
+            'name' => 'Viewer',
+            'username' => 'viewer'.random_int(1000, 9999),
+            'email' => 'viewer'.random_int(1000, 9999).'@example.test',
+            'password' => 'Password@123',
+            'role' => 'admin',
+            'status' => 'active',
+        ]));
     }
 
     /**

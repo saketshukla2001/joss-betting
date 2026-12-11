@@ -23,8 +23,9 @@
                         <input class="input" id="name" name="name" value="{{ old('name') }}" required>
                     </div>
                     <div class="field">
-                        <label for="username">Username</label>
-                        <input class="input" id="username" name="username" value="{{ old('username') }}" required pattern="[A-Za-z0-9_\-]{4,20}">
+                        <label for="username">Login ID</label>
+                        <input class="input" id="username" type="text" value="Auto-generated (10 letters and digits)" disabled>
+                        <div class="hint">A unique login ID like CE23FS24SD is created when you save. The player signs in with that ID or their email.</div>
                     </div>
                     <div class="field">
                         <label for="email">Email</label>
@@ -36,11 +37,11 @@
                     </div>
                     <div class="field">
                         <label for="password">Password</label>
-                        <input class="input" id="password" name="password" type="password" required>
+                        <input class="input" id="password" name="password" type="password" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" placeholder="6 letters and numbers" required>
                     </div>
                     <div class="field">
                         <label for="password_confirmation">Confirm password</label>
-                        <input class="input" id="password_confirmation" name="password_confirmation" type="password" required>
+                        <input class="input" id="password_confirmation" name="password_confirmation" type="password" minlength="6" maxlength="6" required>
                     </div>
                 </div>
                 <div class="alert alert--info mt-14">Opening balance is ₹0. Admin can credit the player wallet from the admin panel.</div>

@@ -2,12 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\Setting;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
-use App\Models\Setting;
 
 class CricketLiveTest extends TestCase
 {
@@ -28,6 +29,15 @@ class CricketLiveTest extends TestCase
 
         Setting::set('cricket_discovery_mode', '0');
         Setting::flushCache();
+
+        $this->actingAs(User::create([
+            'name' => 'Viewer',
+            'username' => 'viewer'.random_int(1000, 9999),
+            'email' => 'viewer'.random_int(1000, 9999).'@example.test',
+            'password' => 'Password@123',
+            'role' => 'admin',
+            'status' => 'active',
+        ]));
     }
 
     /**

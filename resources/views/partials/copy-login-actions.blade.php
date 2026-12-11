@@ -1,17 +1,15 @@
 @php
-    $copyLogin = route('login');
-    $copyPassword = (string) ($account->visible_password ?? '');
-    $copyEmail = (string) ($account->email ?? '');
-    $copyAll = implode("\n", [
-        'Login link: '.$copyLogin,
+    $copyPassword = trim((string) ($account->visible_password ?? ''));
+    $copyDetails = implode("\n", [
         'Username: '.$account->username,
-        'Password: '.($copyPassword !== '' ? $copyPassword : 'Not set'),
-        'Email: '.($copyEmail !== '' ? $copyEmail : 'Not set'),
+        'Password: '.$copyPassword,
+        'Link: '.route('login'),
     ]);
 @endphp
 <div class="copy-login-actions {{ !empty($stacked) ? 'copy-login-actions--stack' : '' }}">
-    <button type="button" data-copy="{{ $copyLogin }}">COPY LOGIN LINK</button>
-    <button type="button" data-copy="{{ $copyPassword }}" data-copy-empty="Reset the password first, then copy it.">COPY PASSWORD</button>
-    <button type="button" data-copy="{{ $copyEmail }}" data-copy-empty="No email on this account.">COPY EMAIL</button>
-    <button type="button" data-copy="{{ $copyAll }}">COPY ALL</button>
+    @if($copyPassword !== '')
+        <button type="button" data-copy="{{ $copyDetails }}" data-copy-toast="Username, password and link copied" data-account-id="{{ $account->id }}">COPY USERNAME, PASSWORD &amp; LINK</button>
+    @else
+        <button type="button" data-reset-password data-copy-after-save="1" data-username="{{ $account->username }}" data-action="{{ $resetUrl }}" data-account-id="{{ $account->id }}">COPY USERNAME, PASSWORD &amp; LINK</button>
+    @endif
 </div>

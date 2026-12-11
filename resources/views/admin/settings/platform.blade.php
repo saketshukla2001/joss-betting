@@ -185,10 +185,10 @@
                 <div class="admin-card__body">
                     <p class="text-muted" style="font-size:.78rem">Share these with reviewers.</p>
                     <ul class="info-list">
-                        <li><span>Admin</span><strong>admin / Admin@12345</strong></li>
-                        <li><span>Client</span><strong>demo / Client@12345</strong></li>
-                        <li><span>Agent</span><strong>agent1 / Agent@12345</strong></li>
-                        <li><span>Agent</span><strong>agent2 / Agent2@12345</strong></li>
+                        <li><span>Admin</span><strong>admin / AD72KM</strong></li>
+                        <li><span>Client</span><strong>demo / CL93PX</strong></li>
+                        <li><span>Agent</span><strong>agent1 / AG48NQ</strong></li>
+                        <li><span>Agent</span><strong>agent2 / AG65RT</strong></li>
                         <li><span>Client</span><strong>rahul / Rahul@12345</strong></li>
                         <li><span>Client</span><strong>priya / Priya@12345</strong></li>
                     </ul>

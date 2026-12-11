@@ -194,6 +194,81 @@ class User extends Authenticatable
     }
 
     /**
+     * Unique 10-character login id, mixed letters and digits (e.g. CE23FS24SD).
+     */
+    public static function generateUsername(): string
+    {
+        $letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $digits = '0123456789';
+        $pool = $letters.$digits;
+
+        do {
+            $chars = [
+                $letters[random_int(0, strlen($letters) - 1)],
+                $letters[random_int(0, strlen($letters) - 1)],
+                $digits[random_int(0, strlen($digits) - 1)],
+                $digits[random_int(0, strlen($digits) - 1)],
+            ];
+
+            for ($i = 4; $i < 10; $i++) {
+                $chars[] = $pool[random_int(0, strlen($pool) - 1)];
+            }
+
+            for ($i = count($chars) - 1; $i > 0; $i--) {
+                $swap = random_int(0, $i);
+                [$chars[$i], $chars[$swap]] = [$chars[$swap], $chars[$i]];
+            }
+
+            $username = implode('', $chars);
+        } while (static::whereRaw('LOWER(username) = ?', [strtolower($username)])->exists());
+
+        return $username;
+    }
+
+    /**
+     * 6-character password with letters and digits only, for example K7NP2Q.
+     */
+    public static function generatePassword(): string
+    {
+        $letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+        $digits = '23456789';
+        $pool = $letters.$digits;
+        $chars = [
+            $letters[random_int(0, strlen($letters) - 1)],
+            $letters[random_int(0, strlen($letters) - 1)],
+            $digits[random_int(0, strlen($digits) - 1)],
+            $digits[random_int(0, strlen($digits) - 1)],
+        ];
+
+        for ($i = 4; $i < 6; $i++) {
+            $chars[] = $pool[random_int(0, strlen($pool) - 1)];
+        }
+
+        for ($i = count($chars) - 1; $i > 0; $i--) {
+            $swap = random_int(0, $i);
+            [$chars[$i], $chars[$swap]] = [$chars[$swap], $chars[$i]];
+        }
+
+        return implode('', $chars);
+    }
+
+    /**
+     * @return array<int, mixed>
+     */
+    public static function passwordRules(bool $required = true): array
+    {
+        return [
+            $required ? 'required' : 'nullable',
+            'string',
+            function (string $attribute, mixed $value, \Closure $fail): void {
+                if (! is_string($value) || ! preg_match('/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}$/', $value)) {
+                    $fail('Password must be 6 characters, using letters and numbers only.');
+                }
+            },
+        ];
+    }
+
+    /**
      * Every descendant id (agents and clients), not just players.
      *
      * @return array<int>

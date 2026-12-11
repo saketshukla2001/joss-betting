@@ -68,13 +68,14 @@
                             <td class="mono"><?php echo e($user->agent_code); ?></td>
                             <td>
                                 <a class="hierarchy-name" href="<?php echo e(route('admin.hierarchy.show', [$level, $user])); ?>">
-                                    <span class="eye-icon">◉</span><?php echo e($user->username); ?>
+                                    <span class="eye-icon">◉</span><?php echo e($user->name); ?>
 
                                 </a>
+                                <div class="mono"><?php echo e($user->username); ?></div>
                             </td>
                             <td><?php echo e($user->parent ? $user->parent->agent_code.' ('.$user->parent->name.')' : '—'); ?></td>
                             <td class="nowrap"><?php echo e(strtoupper($user->created_at->format('d-M-Y'))); ?></td>
-                            <td class="mono"><?php echo e($user->visible_password ?: '******'); ?></td>
+                            <td class="mono" data-visible-password="<?php echo e($user->id); ?>"><?php echo e($user->visible_password ?: '******'); ?></td>
                             <?php if($level !== 'client_master'): ?>
                                 <td><?php echo e(rtrim(rtrim(number_format($user->share_percent, 2), '0'), '.')); ?> %</td>
                             <?php endif; ?>
@@ -112,7 +113,10 @@
                             <?php endif; ?>
                             <a href="<?php echo e(route('admin.hierarchy.statement', [$level, $user])); ?>">STATEMENT</a>
                             <button type="button" data-reset-password data-username="<?php echo e($user->username); ?>" data-action="<?php echo e(route('admin.hierarchy.reset-password', [$level, $user])); ?>">RESET PASSWORD</button>
-                            <?php echo $__env->make('partials.copy-login-actions', ['account' => $user], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                            <?php echo $__env->make('partials.copy-login-actions', [
+                                'account' => $user,
+                                'resetUrl' => route('admin.hierarchy.reset-password', [$level, $user]),
+                            ], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                             <?php if($level === 'agent_master'): ?>
                                 <a href="<?php echo e(route('admin.comm-report.index', ['agent' => $user->username])); ?>">AGENT COMMISSION REPORT</a>
                             <?php endif; ?>

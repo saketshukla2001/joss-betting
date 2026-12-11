@@ -34,7 +34,7 @@
                     </div>
                     <div class="field">
                         <label for="password">PASSWORD</label>
-                        <input class="input" id="password" name="password" type="text" placeholder="Leave blank to keep current password" autocomplete="off">
+                        <input class="input" id="password" name="password" type="text" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" placeholder="Leave blank to keep current password" autocomplete="off">
                     </div>
                 </div>
 

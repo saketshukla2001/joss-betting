@@ -114,6 +114,12 @@ final class ApiCricketProvider
             'latest_wicket' => $match->latest_wicket,
             'extras_text' => $match->extras_text,
             'crr' => $this->rate($match->batting_team, $match->home_team, $match->home_rr, $match->away_rr),
+            // Provider-published totals. Display only: the market cycle keeps
+            // reading `innings`, which must stay verified.
+            'home_final' => $match->home_final,
+            'away_final' => $match->away_final,
+            'home_team' => $match->home_team,
+            'away_team' => $match->away_team,
             'innings' => $forMarkets ? ($ready ? $match->market_innings : []) : $display,
             'fetched_at' => optional($match->fetched_at)->toIso8601String(),
             'url' => $game ? route('matches.show', $game) : route('cricket.index'),

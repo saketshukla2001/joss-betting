@@ -274,17 +274,17 @@ class BettingFlowTest extends TestCase
     {
         $response = $this->post('/register', [
             'name' => 'New Player',
-            'username' => 'newplayer',
             'email' => 'newplayer@example.test',
             'phone' => '9876543210',
-            'password' => 'Password@123',
-            'password_confirmation' => 'Password@123',
+            'password' => 'AB12CD',
+            'password_confirmation' => 'AB12CD',
             'terms' => '1',
         ]);
 
         $response->assertRedirect('/dashboard');
 
-        $user = User::where('username', 'newplayer')->firstOrFail();
+        $user = User::where('email', 'newplayer@example.test')->firstOrFail();
+        $this->assertMatchesRegularExpression('/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]{10}$/', $user->username);
 
         $this->assertSame('client', $user->role);
         $this->assertSame(500.0, $user->balance);

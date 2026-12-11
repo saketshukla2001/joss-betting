@@ -43,7 +43,7 @@ final class QuestionValidator
             return 'The match is not live.';
         }
 
-        if (! PlayState::allowsBetting((string) ($state['play_state'] ?? PlayState::classify((string) ($state['status_raw'] ?? ''))))) {
+        if (! PlayState::allowsQuestions((string) ($state['play_state'] ?? PlayState::classify((string) ($state['status_raw'] ?? ''))))) {
             return 'The match is not in active play.';
         }
 
@@ -137,7 +137,9 @@ final class QuestionValidator
     {
         $play = (string) ($state['play_state'] ?? PlayState::classify((string) ($state['status_raw'] ?? '')));
 
-        return ! in_array($play, [PlayState::IN_PLAY, PlayState::COMPLETED], true);
+        // Stumps and scheduled breaks still have a next over to settle against,
+        // so they are not "interrupted". Rain/delay/unknown remain blocked.
+        return ! in_array($play, [PlayState::IN_PLAY, PlayState::BREAK, PlayState::STUMPS, PlayState::COMPLETED], true);
     }
 
     /**

@@ -7,7 +7,7 @@
     $bettingAllowed = auth()->guest() || $canBet;
 @endphp
 <article class="card match-card {{ $match->status === 'live' ? 'match-card--live' : '' }}"
-    @if(in_array($match->provider, ['cricbuzz', 'api_cricket'], true))
+    @if(in_array($match->provider, ['cricbuzz', 'api_cricket', 'cricketliveapi'], true))
         data-cricket-market-live
         data-match-id="{{ $match->id }}"
         data-endpoint="{{ route('cricket.markets.feed') }}"
@@ -46,8 +46,8 @@
         </div>
     </div>
 
-    @if(in_array($match->provider, ['cricbuzz', 'api_cricket'], true))
-        <p class="text-muted" data-cricket-score style="font-size:.78rem;margin:0 0 8px">Waiting for the cached score.</p>
+    @if(in_array($match->provider, ['cricbuzz', 'api_cricket', 'cricketliveapi'], true))
+        <p class="text-muted" data-cricket-score style="font-size:.78rem;margin:0 0 8px">{{ $match->status === 'live' ? 'Live score loading…' : 'Not started' }}</p>
     @endif
 
     <div class="match-card__markets">
@@ -86,6 +86,6 @@
         <a class="link-more" href="{{ route('matches.show', $match) }}">All markets →</a>
     </div>
 </article>
-@if(in_array($match->provider, ['cricbuzz', 'api_cricket'], true))
+@if(in_array($match->provider, ['cricbuzz', 'api_cricket', 'cricketliveapi'], true))
     @include('partials.cricket-market-script')
 @endif

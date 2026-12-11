@@ -18,10 +18,6 @@
                     <input class="input" id="name" name="name" type="text" value="{{ old('name') }}" placeholder="Your full name" required autofocus autocomplete="name">
                 </div>
                 <div class="field">
-                    <label for="username">Username</label>
-                    <input class="input" id="username" name="username" type="text" value="{{ old('username') }}" placeholder="4–20 characters" required autocomplete="username" pattern="[A-Za-z0-9_\-]+">
-                </div>
-                <div class="field">
                     <label for="email">Email</label>
                     <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" placeholder="you@example.com" required autocomplete="email">
                 </div>
@@ -31,13 +27,15 @@
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input class="input" id="password" name="password" type="password" placeholder="Min 8 chars, letters + numbers" required autocomplete="new-password">
+                    <input class="input" id="password" name="password" type="password" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" placeholder="6 letters and numbers" required autocomplete="new-password">
                 </div>
                 <div class="field">
                     <label for="password_confirmation">Confirm password</label>
-                    <input class="input" id="password_confirmation" name="password_confirmation" type="password" placeholder="Repeat password" required autocomplete="new-password">
+                    <input class="input" id="password_confirmation" name="password_confirmation" type="password" minlength="6" maxlength="6" placeholder="Repeat the 6 characters" required autocomplete="new-password">
                 </div>
             </div>
+
+            <div class="alert alert--info mt-8">A 10-character login ID (like CE23FS24SD) is created for you. Sign in with that ID or your email, plus your password.</div>
 
             <label class="check mt-8">
                 <input type="checkbox" name="terms" value="1" {{ old('terms') ? 'checked' : '' }}>
@@ -50,5 +48,4 @@
         <div class="auth-switch">Already have an account? <a href="{{ route('login') }}">Sign in</a></div>
     </div>
 
-    <p class="text-center mt-14"><a class="text-muted" href="{{ route('home') }}" style="font-size:.78rem">← Back to sportsbook</a></p>
 @endsection

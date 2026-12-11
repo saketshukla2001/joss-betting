@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ApiCricketMatch;
+use App\Models\CricketLiveApiMatch;
 use App\Models\CricketMarketRule;
 use App\Models\MatchGame;
 use App\Services\Cricket\CricketBoard;
 use App\Services\Cricket\Demo\DemoMatchSimulator;
 use App\Services\Cricket\Markets\MatchStateFactory;
 use App\Services\Cricket\Providers\ApiCricketProvider;
+use App\Services\Cricket\Providers\CricketLiveApiProvider;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -35,6 +38,11 @@ class CricketMarketFeedController extends Controller
             $groups[$kind === 'result' ? 'results' : ($kind === 'upcoming' ? 'upcoming' : 'live')][] = $row;
         }
 
+        foreach (app(CricketLiveApiProvider::class)->cards() as $row) {
+            $kind = $row['kind'] ?? 'live';
+            $groups[$kind === 'result' ? 'results' : ($kind === 'upcoming' ? 'upcoming' : 'live')][] = $row;
+        }
+
         foreach ($groups as $rows) {
             foreach ($rows as $row) {
                 if (! is_array($row) || ! isset($row['id'])) {
@@ -44,7 +52,7 @@ class CricketMarketFeedController extends Controller
                 $state = $states->fromBoardRow($row);
                 $shown = null;
 
-                if ($state === null && ($row['provider'] ?? '') === 'api_cricket' && is_array($row['innings'] ?? null) && $row['innings'] !== []) {
+                if ($state === null && in_array($row['provider'] ?? '', ['api_cricket', 'cricketliveapi'], true) && is_array($row['innings'] ?? null) && $row['innings'] !== []) {
                     $shown = $row['innings'][array_key_last($row['innings'])];
                     $shown = is_array($shown) ? $shown : null;
                 }
@@ -57,6 +65,10 @@ class CricketMarketFeedController extends Controller
                     'overs' => $shown['overs'] ?? null,
                     'innings' => null,
                     'batting_team' => $row['batting_team'] ?? null,
+                    'home_final' => $row['home_final'] ?? null,
+                    'away_final' => $row['away_final'] ?? null,
+                    'home_team' => $row['home_team'] ?? $row['team1'] ?? null,
+                    'away_team' => $row['away_team'] ?? $row['team2'] ?? null,
                     'stale' => (bool) ($row['stale'] ?? true),
                 ];
             }
@@ -116,9 +128,93 @@ class CricketMarketFeedController extends Controller
             ];
         }
 
+        // Every cricket card polls this feed for its score, not only the matches
+        // that happen to carry an AI Yes/No rule. Without this, a normal card
+        // stays on the placeholder text forever.
+        $cricket = MatchGame::withoutGlobalScope('real_money')
+            ->whereIn('status', ['live', 'upcoming'])
+            ->whereIn('provider', ['cricbuzz', 'api_cricket', 'cricketliveapi', 'demo'])
+            ->orderByRaw("CASE WHEN status = 'live' THEN 0 ELSE 1 END")
+            ->orderBy('start_time')
+            ->limit(60)
+            ->get();
+
+        foreach ($cricket as $game) {
+            $key = (string) $game->id;
+
+            if (isset($matches[$key])) {
+                continue;
+            }
+
+            $providerId = (string) $game->provider_match_id;
+            $score = $scores[$providerId] ?? $this->storedScore($game, $providerId);
+
+            $matches[$key] = [
+                'match_id' => $game->id,
+                'provider_match_id' => $game->provider_match_id,
+                'label' => $game->label,
+                'batting_team' => $score['batting_team'] ?? null,
+                'runs' => $score['runs'] ?? null,
+                'wickets' => $score['wickets'] ?? null,
+                'overs' => $score['overs'] ?? null,
+                'home_final' => $score['home_final'] ?? null,
+                'away_final' => $score['away_final'] ?? null,
+                'home_team' => $score['home_team'] ?? $game->home_team,
+                'away_team' => $score['away_team'] ?? $game->away_team,
+                'innings' => $score['innings'] ?? null,
+                'status' => $game->provider === 'demo'
+                    ? 'LIVE DEMO'
+                    : ($score['status_raw'] ?? $score['status'] ?? $game->status_label ?? ($game->status === 'live' ? 'Live' : 'Upcoming')),
+                'demo' => $game->provider === 'demo',
+                'stale' => $game->provider === 'demo' ? false : (bool) ($score['stale'] ?? ($cached['missing'] ?? false)),
+                'markets' => [],
+            ];
+        }
+
         return response()->json([
             'server_time' => now()->toIso8601String(),
             'matches' => array_values($matches),
         ])->header('Cache-Control', 'no-store');
+    }
+
+    /**
+     * Direct read of the stored provider row. Used when the match falls outside
+     * the card window, so every card still shows what the provider published.
+     *
+     * @return array<string, mixed>
+     */
+    private function storedScore(MatchGame $game, string $providerId): array
+    {
+        if ($game->provider === 'api_cricket' && str_starts_with($providerId, 'ac-')) {
+            $row = ApiCricketMatch::where('event_key', substr($providerId, 3))->first();
+
+            if ($row) {
+                return [
+                    'home_final' => $row->home_final,
+                    'away_final' => $row->away_final,
+                    'home_team' => $row->home_team,
+                    'away_team' => $row->away_team,
+                    'batting_team' => $row->batting_team,
+                    'status_raw' => $row->event_status,
+                    'stale' => (bool) $row->stale,
+                ];
+            }
+        }
+
+        if ($game->provider === 'cricketliveapi' && str_starts_with($providerId, 'cl-')) {
+            $row = CricketLiveApiMatch::where('match_id', (int) substr($providerId, 3))->first();
+
+            if ($row) {
+                return [
+                    'home_team' => $row->team1,
+                    'away_team' => $row->team2,
+                    'batting_team' => null,
+                    'status_raw' => $row->status_label ?: $row->status,
+                    'stale' => (bool) $row->stale,
+                ];
+            }
+        }
+
+        return [];
     }
 }

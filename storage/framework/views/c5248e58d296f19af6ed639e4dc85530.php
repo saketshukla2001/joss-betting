@@ -20,7 +20,23 @@
                 </span>
             </div>
         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-            <p class="text-muted">The provider has not published an innings total yet.</p>
+            <?php if($score->home_final || $score->away_final): ?>
+                <?php if($score->home_final): ?>
+                    <div class="cricket-row">
+                        <span class="cricket-row__team"><?php echo e($score->home_team ?: 'Home'); ?></span>
+                        <span class="cricket-row__score"><?php echo e($score->home_final); ?></span>
+                    </div>
+                <?php endif; ?>
+                <?php if($score->away_final): ?>
+                    <div class="cricket-row">
+                        <span class="cricket-row__team"><?php echo e($score->away_team ?: 'Away'); ?></span>
+                        <span class="cricket-row__score"><?php echo e($score->away_final); ?></span>
+                    </div>
+                <?php endif; ?>
+                <p class="text-muted" style="font-size:.75rem">Totals published by the provider. Verified innings are not available yet.</p>
+            <?php else: ?>
+                <p class="text-muted">The provider has not published an innings total yet.</p>
+            <?php endif; ?>
         <?php endif; ?>
 
         <?php if(is_array($score->latest_wicket) && !empty($score->latest_wicket['score'])): ?>

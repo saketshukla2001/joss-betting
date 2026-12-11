@@ -81,6 +81,34 @@ return [
         'cricket_timeout' => (int) env('SPORTMONKS_CRICKET_TIMEOUT', 10),
     ],
 
+    /*
+    | cricketliveapi.com. Read-only live scores, scorecards, commentary, squads
+    | and fantasy points. The token is sent as "Authorization: Bearer" exactly as
+    | the published curl examples show, and never appears in a log line.
+    |
+    | Quota: plans start at 100 calls/day and 5 requests/minute, so the sync is
+    | cache-first and refuses to spend more than the daily budget below.
+    */
+    'cricketliveapi' => [
+        'key' => env('PAID_API_CRICKET_KEY'),
+        'base_url' => env('CRICKETLIVEAPI_BASE_URL', 'https://cricketliveapi.com/api/v1'),
+        'timeout' => (int) env('CRICKETLIVEAPI_TIMEOUT', 15),
+        'connect_timeout' => (int) env('CRICKETLIVEAPI_CONNECT_TIMEOUT', 5),
+        // Minimum seconds between two polls, regardless of the schedule.
+        'poll_seconds' => (int) env('CRICKETLIVEAPI_POLL_SECONDS', 120),
+        // How many live matches may pull a scorecard per poll (1 call each).
+        'detail_limit' => (int) env('CRICKETLIVEAPI_DETAIL_LIMIT', 2),
+        // Hard stop for calls per calendar day, kept under the plan allowance.
+        'daily_budget' => (int) env('CRICKETLIVEAPI_DAILY_BUDGET', 900),
+        'backoff_seconds' => (int) env('CRICKETLIVEAPI_BACKOFF_SECONDS', 300),
+        // Upcoming fixtures come from /cricket/matches/upcoming. They change
+        // slowly, so this poll is far cheaper than the live one.
+        'schedule_seconds' => (int) env('CRICKETLIVEAPI_SCHEDULE_SECONDS', 900),
+        // Fetch commentary text per live match. Off by default: it costs one
+        // call per match and is display-only, never used for settlement.
+        'commentary' => (bool) env('CRICKETLIVEAPI_COMMENTARY', false),
+    ],
+
     'api_cricket' => [
         'key' => env('API_CRICKET_API_KEY'),
         'base_url' => env('API_CRICKET_BASE_URL', 'https://apiv2.api-cricket.com/cricket/'),

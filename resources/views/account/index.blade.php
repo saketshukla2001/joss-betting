@@ -1,4 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.client')
+
+@section('page-title', 'My Profile')
 
 @section('title', 'Account settings')
 
@@ -66,11 +68,11 @@
                             <div class="form-grid">
                                 <div class="field">
                                     <label for="password">New password</label>
-                                    <input class="input" id="password" name="password" type="password" required autocomplete="new-password">
+                                    <input class="input" id="password" name="password" type="password" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" placeholder="6 letters and numbers" required autocomplete="new-password">
                                 </div>
                                 <div class="field">
                                     <label for="password_confirmation">Confirm new password</label>
-                                    <input class="input" id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password">
+                                    <input class="input" id="password_confirmation" name="password_confirmation" type="password" minlength="6" maxlength="6" required autocomplete="new-password">
                                 </div>
                             </div>
                             <button class="btn btn--primary" type="submit">Update password</button>

@@ -1,3 +1,5 @@
+<?php $__env->startSection('page-title', 'Cricket'); ?>
+
 <?php $__env->startSection('title', 'Live cricket'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -48,4 +50,4 @@
     <?php $__env->stopPush(); ?>
 <?php endif; ?>
 
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/cricket/index.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.client', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/cricket/index.blade.php ENDPATH**/ ?>

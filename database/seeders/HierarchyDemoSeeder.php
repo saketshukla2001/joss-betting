@@ -22,6 +22,7 @@ class HierarchyDemoSeeder extends Seeder
                     'email' => $data['username'].'@betzone.local',
                     'reference' => 'Mau NP',
                     'password' => $data['password'],
+                    'visible_password' => $data['password'],
                     'role' => $data['role'],
                     'status' => $data['status'] ?? 'active',
                     'parent_id' => $data['parent_id'],
@@ -60,7 +61,7 @@ class HierarchyDemoSeeder extends Seeder
             ['mini6', 'Mini Admin Six', 'MINI1006', 20000, '2026-04-13', 'active'],
         ] as $index => [$username, $name, $code, $chips, $date, $status]) {
             $minis[] = $make([
-                'username' => $username, 'name' => $name, 'password' => 'Agent@12345',
+                'username' => $username, 'name' => $name, 'password' => 'AG48NQ', 'visible_password' => 'AG48NQ',
                 'role' => 'mini_master', 'parent_id' => $admin->id, 'agent_code' => $code,
                 'share' => max(75, 94 - $index), 'match' => 2, 'session' => 3, 'chips' => $chips,
                 'status' => $status, 'date' => $date,
@@ -76,7 +77,7 @@ class HierarchyDemoSeeder extends Seeder
         ] as $index => [$username, $name, $code, $chips, $date, $status]) {
             $parent = $minis[$index % count($minis)];
             $masters[] = $make([
-                'username' => $username, 'name' => $name, 'password' => 'Agent@12345',
+                'username' => $username, 'name' => $name, 'password' => 'AG48NQ', 'visible_password' => 'AG48NQ',
                 'role' => 'master_master', 'parent_id' => $parent->id, 'agent_code' => $code,
                 'share' => 80 - $index, 'match' => 2, 'session' => 3, 'chips' => $chips,
                 'status' => $status, 'date' => $date,
@@ -92,7 +93,7 @@ class HierarchyDemoSeeder extends Seeder
         ] as $index => [$username, $name, $code, $chips, $date, $status]) {
             $parent = $masters[$index % count($masters)];
             $supers[] = $make([
-                'username' => $username, 'name' => $name, 'password' => 'Agent@12345',
+                'username' => $username, 'name' => $name, 'password' => 'AG48NQ', 'visible_password' => 'AG48NQ',
                 'role' => 'super_master', 'parent_id' => $parent->id, 'agent_code' => $code,
                 'share' => 85 - $index, 'match' => 2, 'session' => 3, 'chips' => $chips,
                 'status' => $status, 'date' => $date,
@@ -107,7 +108,7 @@ class HierarchyDemoSeeder extends Seeder
         ] as $index => [$username, $name, $code, $chips, $date, $status]) {
             $parent = $supers[$index % count($supers)];
             $agents[] = $make([
-                'username' => $username, 'name' => $name, 'password' => 'Agent@12345',
+                'username' => $username, 'name' => $name, 'password' => 'AG48NQ', 'visible_password' => 'AG48NQ',
                 'role' => 'agent', 'parent_id' => $parent->id, 'agent_code' => $code,
                 'share' => 70 - $index, 'match' => 2, 'session' => 3, 'chips' => $chips,
                 'status' => $status, 'date' => $date,
@@ -125,7 +126,7 @@ class HierarchyDemoSeeder extends Seeder
         ] as $index => [$username, $name, $code, $chips, $date, $status]) {
             $parent = $allAgents[$index % count($allAgents)];
             $make([
-                'username' => $username, 'name' => $name, 'password' => 'Client@12345',
+                'username' => $username, 'name' => $name, 'password' => 'CL93PX', 'visible_password' => 'CL93PX',
                 'role' => 'client', 'parent_id' => $parent->id, 'agent_code' => $code,
                 'share' => 0, 'match' => 0, 'session' => 0, 'chips' => $chips,
                 'status' => $status, 'date' => $date,

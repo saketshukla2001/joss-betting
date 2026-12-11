@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
@@ -61,20 +60,21 @@ class UserController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:80'],
-            'username' => ['required', 'string', 'min:4', 'max:20', 'alpha_dash', 'unique:users,username'],
             'email' => ['required', 'email', 'max:120', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:20'],
             'role' => ['required', 'in:admin,client'],
             'status' => ['required', 'in:active,blocked'],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => array_merge(['confirmed'], User::passwordRules()),
             'starting_balance' => ['nullable', 'numeric', 'min:0', 'max:10000000'],
             'parent_id' => ['nullable', 'integer', 'exists:users,id'],
         ]);
 
-        DB::transaction(function () use ($data) {
+        $username = User::generateUsername();
+
+        DB::transaction(function () use ($data, $username) {
             $user = User::create([
                 'name' => $data['name'],
-                'username' => $data['username'],
+                'username' => $username,
                 'email' => $data['email'],
                 'phone' => $data['phone'] ?? null,
                 'role' => $data['role'],
@@ -96,7 +96,7 @@ class UserController extends Controller
             }
         });
 
-        return redirect()->route('admin.users.index')->with('success', 'User created successfully.');
+        return redirect()->route('admin.users.index')->with('success', 'User created. Login ID: '.$username.' · Password: '.$data['password']);
     }
 
     public function show(User $user)
@@ -175,7 +175,7 @@ class UserController extends Controller
     public function resetPassword(Request $request, User $user)
     {
         $data = $request->validate([
-            'password' => ['required', 'confirmed', 'string', 'min:5', 'max:32'],
+            'password' => array_merge(['confirmed'], User::passwordRules()),
         ]);
 
         $user->changePassword($data['password']);

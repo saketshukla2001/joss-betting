@@ -9,8 +9,12 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->user()?->isClient()) {
+            return redirect()->route('dashboard');
+        }
+
         $with = [
             'sport',
             'markets' => fn ($query) => $query->where('status', 'open')->orderBy('sort_order'),

@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class PlayerController extends Controller
 {
@@ -62,15 +61,14 @@ class PlayerController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:80'],
-            'username' => ['required', 'string', 'min:4', 'max:20', 'alpha_dash', Rule::unique('users', 'username')],
             'email' => ['required', 'email', 'max:120', Rule::unique('users', 'email')],
             'phone' => ['nullable', 'string', 'max:20'],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => array_merge(['confirmed'], User::passwordRules()),
         ]);
 
         $player = User::create([
             'name' => $data['name'],
-            'username' => $data['username'],
+            'username' => User::generateUsername(),
             'email' => $data['email'],
             'phone' => $data['phone'] ?? null,
             'password' => $data['password'],
@@ -80,7 +78,7 @@ class PlayerController extends Controller
             'parent_id' => $agent->id,
         ]);
 
-        return redirect()->route('agent.players.show', $player)->with('success', 'Player created under your agency.');
+        return redirect()->route('agent.players.show', $player)->with('success', 'Player created. Login ID: '.$player->username.' · Password: '.$data['password']);
     }
 
     public function show(Request $request, User $player)

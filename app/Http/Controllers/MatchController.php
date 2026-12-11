@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ApiCricketMatch;
+use App\Models\CricketLiveApiMatch;
 use App\Models\MatchGame;
 
 class MatchController extends Controller
@@ -35,6 +36,12 @@ class MatchController extends Controller
             $apiScore = ApiCricketMatch::where('event_key', substr($match->provider_match_id, 3))->first();
         }
 
-        return view('matches.show', compact('match', 'related', 'apiScore'));
+        $cricketLiveScore = null;
+
+        if ($match->provider === 'cricketliveapi' && is_string($match->provider_match_id) && str_starts_with($match->provider_match_id, 'cl-')) {
+            $cricketLiveScore = CricketLiveApiMatch::where('match_id', (int) substr($match->provider_match_id, 3))->first();
+        }
+
+        return view('matches.show', compact('match', 'related', 'apiScore', 'cricketLiveScore'));
     }
 }

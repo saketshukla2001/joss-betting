@@ -1,4 +1,4 @@
-<?php if (! $__env->hasRenderedOnce('37734ea1-9c99-4717-bd20-81a06610bdee')): $__env->markAsRenderedOnce('37734ea1-9c99-4717-bd20-81a06610bdee'); ?>
+<?php if (! $__env->hasRenderedOnce('b314593b-8c9f-45e3-8654-05d269b1d709')): $__env->markAsRenderedOnce('b314593b-8c9f-45e3-8654-05d269b1d709'); ?>
     <?php $__env->startPush('scripts'); ?>
         <script src="<?php echo e(asset('js/cricket-markets.js')); ?>?v=2" defer></script>
     <?php $__env->stopPush(); ?>

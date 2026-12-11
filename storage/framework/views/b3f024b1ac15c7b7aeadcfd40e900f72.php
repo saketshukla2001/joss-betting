@@ -1,18 +1,16 @@
 <?php
-    $copyLogin = route('login');
-    $copyPassword = (string) ($account->visible_password ?? '');
-    $copyEmail = (string) ($account->email ?? '');
-    $copyAll = implode("\n", [
-        'Login link: '.$copyLogin,
+    $copyPassword = trim((string) ($account->visible_password ?? ''));
+    $copyDetails = implode("\n", [
         'Username: '.$account->username,
-        'Password: '.($copyPassword !== '' ? $copyPassword : 'Not set'),
-        'Email: '.($copyEmail !== '' ? $copyEmail : 'Not set'),
+        'Password: '.$copyPassword,
+        'Link: '.route('login'),
     ]);
 ?>
 <div class="copy-login-actions <?php echo e(!empty($stacked) ? 'copy-login-actions--stack' : ''); ?>">
-    <button type="button" data-copy="<?php echo e($copyLogin); ?>">COPY LOGIN LINK</button>
-    <button type="button" data-copy="<?php echo e($copyPassword); ?>" data-copy-empty="Reset the password first, then copy it.">COPY PASSWORD</button>
-    <button type="button" data-copy="<?php echo e($copyEmail); ?>" data-copy-empty="No email on this account.">COPY EMAIL</button>
-    <button type="button" data-copy="<?php echo e($copyAll); ?>">COPY ALL</button>
+    <?php if($copyPassword !== ''): ?>
+        <button type="button" data-copy="<?php echo e($copyDetails); ?>" data-copy-toast="Username, password and link copied" data-account-id="<?php echo e($account->id); ?>">COPY USERNAME, PASSWORD &amp; LINK</button>
+    <?php else: ?>
+        <button type="button" data-reset-password data-copy-after-save="1" data-username="<?php echo e($account->username); ?>" data-action="<?php echo e($resetUrl); ?>" data-account-id="<?php echo e($account->id); ?>">COPY USERNAME, PASSWORD &amp; LINK</button>
+    <?php endif; ?>
 </div>
 <?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/partials/copy-login-actions.blade.php ENDPATH**/ ?>

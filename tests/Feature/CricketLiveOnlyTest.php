@@ -22,6 +22,8 @@ class CricketLiveOnlyTest extends TestCase
         Setting::set('cricket_discovery_mode', '0');
         Setting::set('live_only_sport', 'cricket');
         Setting::flushCache();
+
+        $this->actingAs($this->client());
     }
 
     private function sport(string $name, string $slug, int $order): Sport
@@ -54,7 +56,7 @@ class CricketLiveOnlyTest extends TestCase
             'username' => 'viewer'.random_int(1000, 9999),
             'email' => 'viewer'.random_int(1000, 9999).'@example.test',
             'password' => 'Password@123',
-            'role' => 'client',
+            'role' => 'admin',
             'status' => 'active',
             'balance' => 1000,
         ]);

@@ -88,11 +88,11 @@
                     <div class="form-grid">
                         <div class="field">
                             <label for="password">New password</label>
-                            <input class="input" id="password" name="password" type="text" minlength="5" maxlength="32" required autocomplete="off">
+                            <input class="input" id="password" name="password" type="text" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" required autocomplete="off">
                         </div>
                         <div class="field">
                             <label for="password_confirmation">Confirm</label>
-                            <input class="input" id="password_confirmation" name="password_confirmation" type="text" minlength="5" maxlength="32" required autocomplete="off">
+                            <input class="input" id="password_confirmation" name="password_confirmation" type="text" minlength="6" maxlength="6" required autocomplete="off">
                         </div>
                     </div>
                     <button class="btn btn--dark btn--sm" type="submit">Reset password</button>

@@ -68,6 +68,27 @@
 
                 <div class="toggle-row mt-14">
                     <div>
+                        <strong style="font-size:.84rem">cricketliveapi.com feed</strong>
+                        <p class="text-muted" style="font-size:.75rem;margin:2px 0 0">
+                            @if (! $cricketLiveApi['configured'])
+                                No token found. Add <strong>PAID_API_CRICKET_KEY</strong> to <code>.env</code>.
+                            @else
+                                Read-only live scores from {{ $cricketLiveApi['host'] }}.
+                                Calls today {{ $cricketLiveApi['calls_today'] }} / {{ $cricketLiveApi['daily_budget'] }}.
+                                @if ($cricketLiveApi['backoff'])
+                                    <strong>Backing off after a rate limit.</strong>
+                                @endif
+                            @endif
+                        </p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" name="cricket_live_api_enabled" value="1" @checked($values['cricket_live_api_enabled'] === '1')>
+                        <span></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row mt-14">
+                    <div>
                         <strong style="font-size:.84rem">Legacy OpenCricket dashboard feed</strong>
                         <p class="text-muted" style="font-size:.75rem;margin:2px 0 0">Keep disabled unless the legacy key is restored. It is unrelated to Cricbuzz.</p>
                     </div>

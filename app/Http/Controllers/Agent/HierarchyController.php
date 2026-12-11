@@ -9,7 +9,6 @@ use App\Services\WalletService;
 use App\Support\Hierarchy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -64,7 +63,7 @@ class HierarchyController extends Controller
             'actor' => $actor,
             'nextLevel' => $nextLevel,
             'config' => $config,
-            'suggestedPassword' => $this->suggestedPassword(),
+            'suggestedPassword' => User::generatePassword(),
         ]);
     }
 
@@ -80,7 +79,7 @@ class HierarchyController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:80'],
             'reference' => ['required', 'string', 'max:120'],
-            'password' => ['required', 'string', 'min:5', 'max:32'],
+            'password' => User::passwordRules(),
             'coins' => ['nullable', 'numeric', 'min:0', 'max:1000000000'],
             'my_share_percent' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'my_commission_type' => ['nullable', 'in:bet_by_bet,net_loss'],
@@ -144,7 +143,7 @@ class HierarchyController extends Controller
             'matka_commission_percent' => $myMatka,
         ]);
 
-        $username = $this->usernameFromName($data['name']);
+        $username = User::generateUsername();
         $password = $data['password'];
 
         $child = DB::transaction(function () use ($actor, $config, $data, $coins, $share, $match, $session, $casino, $matka, $username, $password, $wallet) {
@@ -218,7 +217,7 @@ class HierarchyController extends Controller
             'username' => ['required', 'string', 'min:4', 'max:20', 'alpha_dash', Rule::unique('users', 'username')->ignore($user->id)],
             'email' => ['required', 'email', 'max:120', Rule::unique('users', 'email')->ignore($user->id)],
             'reference' => ['required', 'string', 'max:120'],
-            'password' => ['nullable', 'string', 'min:5', 'max:32'],
+            'password' => User::passwordRules(false),
             'coins' => ['required', 'numeric', 'min:0', 'max:1000000000'],
             'status' => ['required', 'in:active,inactive,blocked'],
             'share_percent' => [$isClient ? 'nullable' : 'required', 'numeric', 'min:0', 'max:100'],
@@ -311,12 +310,20 @@ class HierarchyController extends Controller
         abort_unless(in_array($user->id, $actor->downlineIds(), true), 403);
 
         $data = $request->validate([
-            'password' => ['required', 'string', 'min:5', 'max:32'],
+            'password' => User::passwordRules(),
         ]);
 
         $user->changePassword($data['password']);
 
         OperationLog::record('PASSWORD HAS BEEN CHANGED', 'PASSWORD RESET FOR '.$user->username.' BY '.$actor->username, $actor);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'username' => $user->username,
+                'password' => $data['password'],
+                'link' => route('login'),
+            ]);
+        }
 
         return back()->with('success', 'Password updated for '.$user->username.'. New password: '.$data['password']);
     }
@@ -332,19 +339,6 @@ class HierarchyController extends Controller
         abort(404);
     }
 
-    private function usernameFromName(string $name): string
-    {
-        $base = Str::slug($name, '_') ?: 'user';
-        $base = substr($base, 0, 16);
-        $username = $base;
-
-        while (User::where('username', $username)->exists()) {
-            $username = $base.'_'.random_int(100, 9999);
-        }
-
-        return $username;
-    }
-
     private function generateCode(string $prefix): string
     {
         do {
@@ -354,8 +348,4 @@ class HierarchyController extends Controller
         return $code;
     }
 
-    private function suggestedPassword(): string
-    {
-        return Str::upper(Str::random(5));
-    }
 }

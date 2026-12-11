@@ -133,6 +133,7 @@ class CricketMarketController extends Controller
                     'ball_by_ball' => false,
                 ],
                 'api_cricket' => app(\App\Services\Cricket\ApiCricketClient::class)->health(),
+                'cricketliveapi' => app(\App\Services\Cricket\CricketLiveApiClient::class)->health(),
             ],
         ]);
     }

@@ -25,6 +25,7 @@
                     <div class="field">
                         <label for="name">NAME<span class="req">*</span></label>
                         <input class="input" id="name" name="name" value="{{ old('name') }}" required>
+                        <div class="hint">A 10-character login ID (like CE23FS24SD) is created automatically. Sign in with that ID and the password below.</div>
                     </div>
 
                     <div class="field">
@@ -34,7 +35,7 @@
 
                     <div class="field">
                         <label for="password">PASSWORD<span class="req">*</span></label>
-                        <input class="input" id="password" name="password" type="text" value="{{ old('password', $suggestedPassword) }}" required autocomplete="off">
+                        <input class="input" id="password" name="password" type="text" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" value="{{ old('password', $suggestedPassword) }}" required autocomplete="off">
                     </div>
                 </div>
 

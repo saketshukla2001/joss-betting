@@ -1,4 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.client')
+
+@section('page-title', 'Wallet')
 
 @section('title', 'Wallet')
 

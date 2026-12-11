@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\OperationLog;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
+use App\Models\User;
 
 class AccountController extends Controller
 {
@@ -42,7 +42,7 @@ class AccountController extends Controller
     {
         $data = $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => array_merge(['confirmed'], User::passwordRules()),
         ]);
 
         $request->user()->changePassword($data['password']);

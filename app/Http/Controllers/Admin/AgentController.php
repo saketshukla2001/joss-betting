@@ -59,6 +59,7 @@ class AgentController extends Controller
         $data = $this->validated($request);
 
         $data['role'] = 'agent';
+        $data['username'] = User::generateUsername();
         $data['parent_id'] = $this->validatedParent($request, null);
         $data['agent_code'] = $this->generateCode();
         $data['visible_password'] = $data['password'];
@@ -66,7 +67,7 @@ class AgentController extends Controller
         $agent = User::create($data);
 
         return redirect()->route('admin.agents.show', $agent)
-            ->with('success', 'Agent created. Share the login credentials with them.');
+            ->with('success', 'Agent created. Login ID: '.$agent->username.' · Password: '.$data['visible_password']);
     }
 
     public function show(User $agent)
@@ -143,13 +144,13 @@ class AgentController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:80'],
-            'username' => ['required', 'string', 'min:4', 'max:20', 'alpha_dash', Rule::unique('users', 'username')->ignore($agent?->id)],
+            'username' => [$agent ? 'required' : 'nullable', 'string', 'min:4', 'max:20', 'alpha_dash', Rule::unique('users', 'username')->ignore($agent?->id)],
             'email' => ['required', 'email', 'max:120', Rule::unique('users', 'email')->ignore($agent?->id)],
             'phone' => ['nullable', 'string', 'max:20'],
             'status' => ['required', 'in:active,blocked'],
             'commission_rate' => ['required', 'numeric', 'min:0', 'max:50'],
             'commission_type' => ['required', 'in:turnover,net_loss'],
-            'password' => [$agent ? 'nullable' : 'required', 'confirmed', 'string', 'min:5', 'max:32'],
+            'password' => array_merge(['confirmed'], User::passwordRules($agent === null)),
         ]);
 
         $data['commission_rate'] = round((float) $data['commission_rate'], 2);

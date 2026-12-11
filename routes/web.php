@@ -51,23 +51,23 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Public storefront
+| Storefront — login required
 |--------------------------------------------------------------------------
 */
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/sports', [SportController::class, 'index'])->name('sports.index');
-Route::get('/sports/{sport:slug}', [SportController::class, 'index'])->name('sports.show');
-Route::get('/matches/{match}', [MatchController::class, 'show'])->name('matches.show');
-Route::get('/api/odds', [OddsController::class, 'bulk'])->name('api.odds');
-Route::get('/api/cricket-markets', CricketMarketFeedController::class)->name('cricket.markets.feed');
+Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/sports', [SportController::class, 'index'])->name('sports.index');
+    Route::get('/sports/{sport:slug}', [SportController::class, 'index'])->name('sports.show');
+    Route::get('/matches/{match}', [MatchController::class, 'show'])->name('matches.show');
+    Route::get('/api/odds', [OddsController::class, 'bulk'])->name('api.odds');
+    Route::get('/api/cricket-markets', CricketMarketFeedController::class)->name('cricket.markets.feed');
 
-// Isolated read-only Sportmonks Cricket API test page (no betting modules involved).
-// Public read-only cricket section (Cricbuzz data, no betting involvement).
-Route::get('/live-demo', [DemoCricketController::class, 'index'])->name('demo-cricket.index');
-Route::get('/live-demo/{match}', [DemoCricketController::class, 'show'])->whereNumber('match')->name('demo-cricket.show');
-Route::get('/cricket', [CricketLiveController::class, 'index'])->name('cricket.index');
-Route::get('/cricket/board', [CricketLiveController::class, 'board'])->name('cricket.board');
-Route::get('/cricket/{match}', [CricketLiveController::class, 'show'])->whereNumber('match')->name('cricket.show');
+    Route::get('/live-demo', [DemoCricketController::class, 'index'])->name('demo-cricket.index');
+    Route::get('/live-demo/{match}', [DemoCricketController::class, 'show'])->whereNumber('match')->name('demo-cricket.show');
+    Route::get('/cricket', [CricketLiveController::class, 'index'])->name('cricket.index');
+    Route::get('/cricket/board', [CricketLiveController::class, 'board'])->name('cricket.board');
+    Route::get('/cricket/{match}', [CricketLiveController::class, 'show'])->whereNumber('match')->name('cricket.show');
+});
 
 // Legacy / diagnostic test pages: admin-only so they cannot burn the API quota publicly.
 Route::middleware(['auth', 'active', 'admin'])->group(function () {

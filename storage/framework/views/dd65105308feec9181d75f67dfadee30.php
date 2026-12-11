@@ -77,7 +77,15 @@
                                 <td><?php echo e(number_format($member->session_commission_percent, 2)); ?>%</td>
                                 <td class="mono"><?php echo e(number_format($member->balance, 2)); ?></td>
                                 <td><span class="badge <?php echo e($member->status === 'active' ? 'badge--success' : 'badge--danger'); ?>"><?php echo e(strtoupper($member->status)); ?></span></td>
-                                <td><a class="btn btn--outline btn--sm" href="<?php echo e(route('agent.hierarchy.edit', $member)); ?>">Edit</a></td>
+                                <td>
+                                    <a class="btn btn--outline btn--sm" href="<?php echo e(route('agent.hierarchy.edit', $member)); ?>">Edit</a>
+                                    <button class="btn btn--ghost btn--sm" type="button" data-reset-password data-username="<?php echo e($member->username); ?>" data-action="<?php echo e(route('agent.hierarchy.reset-password', $member)); ?>">Reset password</button>
+                                    <?php echo $__env->make('partials.copy-login-actions', [
+                                        'account' => $member,
+                                        'stacked' => true,
+                                        'resetUrl' => route('agent.hierarchy.reset-password', $member),
+                                    ], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                                </td>
                             </tr>
                         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
                             <tr><td colspan="11"><div class="empty"><strong>No downline yet</strong><p>Create the first account in your downline.</p></div></td></tr>
@@ -87,6 +95,8 @@
             </div>
         </div>
     </div>
+
+    <?php echo $__env->make('partials.password-reset-dialog', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startPush('head'); ?>

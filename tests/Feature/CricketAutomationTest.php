@@ -45,7 +45,7 @@ class CricketAutomationTest extends TestCase
         Config::set('services.cricbuzz.base_url', 'https://cricbuzz.test');
     }
 
-    public function test_active_cricbuzz_play_publishes_markets_and_stumps_do_not(): void
+    public function test_active_play_and_stumps_both_publish_markets(): void
     {
         $this->board($this->row('India', 'Australia', 'India need 40 runs', 18, 1, '3.4'));
         Http::fake();
@@ -57,12 +57,14 @@ class CricketAutomationTest extends TestCase
         $this->assertSame(3, $match->markets()->count());
         Http::assertNothingSent();
 
+        // Stumps still has a well-defined next over, so the match keeps offering
+        // questions instead of showing an empty market list overnight.
         Cache::forget('cricket:markets:last-generation');
         $this->board($this->row('India', 'Australia', 'Day 1: Stumps', 18, 1, '3.4', 9002));
         $again = app(CricketMarketCycle::class)->run();
 
-        $this->assertSame(0, $again['generated']);
-        $this->assertNull(MatchGame::where('provider_match_id', '9002')->first());
+        $this->assertGreaterThanOrEqual(1, $again['generated']);
+        $this->assertNotNull(MatchGame::where('provider_match_id', '9002')->first());
     }
 
     public function test_sportmonks_reuses_the_internal_match_for_the_same_teams(): void
@@ -317,6 +319,15 @@ class CricketAutomationTest extends TestCase
         ]);
         Selection::create(['market_id' => $market->id, 'name' => 'Yes', 'result_key' => 'yes', 'odds' => 1.85, 'status' => 'active']);
         Selection::create(['market_id' => $market->id, 'name' => 'No', 'result_key' => 'no', 'odds' => 1.85, 'status' => 'active', 'sort_order' => 1]);
+
+        $this->actingAs(User::create([
+            'name' => 'Viewer',
+            'username' => 'boardviewer',
+            'email' => 'boardviewer@example.test',
+            'password' => 'Password@123',
+            'role' => 'client',
+            'status' => 'active',
+        ]));
 
         $response = $this->getJson(route('cricket.board'))->assertOk();
         $live = $response->json('live');

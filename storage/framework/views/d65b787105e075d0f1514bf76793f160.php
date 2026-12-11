@@ -1,3 +1,5 @@
+<?php $__env->startSection('page-title', 'Match'); ?>
+
 <?php $__env->startSection('title', $match->label); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -69,12 +71,16 @@
                     </div>
                 </section>
 
-                <?php if(in_array($match->provider, ['cricbuzz', 'demo', 'api_cricket'], true)): ?>
+                <?php if(in_array($match->provider, ['cricbuzz', 'demo', 'api_cricket', 'cricketliveapi'], true)): ?>
                     <?php echo $__env->make('partials.cricket-market-live', ['match' => $match], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                 <?php endif; ?>
 
                 <?php if($match->provider === 'api_cricket' && ! empty($apiScore)): ?>
                     <?php echo $__env->make('partials.api-cricket-score', ['score' => $apiScore], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                <?php endif; ?>
+
+                <?php if($match->provider === 'cricketliveapi' && ! empty($cricketLiveScore)): ?>
+                    <?php echo $__env->make('partials.cricketliveapi-score', ['score' => $cricketLiveScore], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                 <?php endif; ?>
 
                 <div class="section-head">
@@ -237,4 +243,4 @@
     </div>
 <?php $__env->stopSection(); ?>
 
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/matches/show.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.client', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/matches/show.blade.php ENDPATH**/ ?>

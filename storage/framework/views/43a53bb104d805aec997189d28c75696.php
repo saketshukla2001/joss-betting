@@ -23,7 +23,7 @@
     </div>
 </div>
 
-<?php if (! $__env->hasRenderedOnce('cc8ea0cf-3e23-439b-8501-abb5d9b4e353')): $__env->markAsRenderedOnce('cc8ea0cf-3e23-439b-8501-abb5d9b4e353'); ?>
+<?php if (! $__env->hasRenderedOnce('7c58e957-7cef-4cc2-9eaa-d127fa18cc42')): $__env->markAsRenderedOnce('7c58e957-7cef-4cc2-9eaa-d127fa18cc42'); ?>
     <?php $__env->startPush('scripts'); ?>
         <script src="<?php echo e(asset('js/cricket-live.js')); ?>?v=5" defer></script>
     <?php $__env->stopPush(); ?>

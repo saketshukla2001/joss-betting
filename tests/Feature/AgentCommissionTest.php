@@ -227,7 +227,7 @@ class AgentCommissionTest extends TestCase
             $payload = [
                 'name' => 'Chain Child '.$index,
                 'reference' => 'Mau NP',
-                'password' => 'Chain@12345',
+                'password' => 'CH12N5',
                 'coins' => 0,
             ];
             if ($expectedRole !== 'client') {
@@ -276,7 +276,7 @@ class AgentCommissionTest extends TestCase
             'username' => $newUsername,
             'email' => $newUsername.'@example.test',
             'reference' => 'Updated Ref',
-            'password' => 'NewPass@123',
+            'password' => 'NP12AB',
             'coins' => 400,
             'status' => 'inactive',
             'share_percent' => 70,
@@ -295,7 +295,7 @@ class AgentCommissionTest extends TestCase
         $this->assertSame(1.5, (float) $child->commission_rate);
         $this->assertSame(400.0, (float) $child->balance);
         $this->assertSame(850.0, (float) $mini->fresh()->balance);
-        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('NewPass@123', $child->password));
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('NP12AB', $child->password));
     }
 
     public function test_master_can_open_matches_and_place_bet(): void
@@ -411,7 +411,7 @@ class AgentCommissionTest extends TestCase
         $this->actingAs($mini)->post('/agent/hierarchy', [
             'name' => 'Child Master',
             'reference' => 'Mau NP',
-            'password' => 'Child@12345',
+            'password' => 'CH12D4',
             'coins' => 250,
             'my_share_percent' => 88,
             'my_commission_type' => 'net_loss',
@@ -437,7 +437,7 @@ class AgentCommissionTest extends TestCase
         $this->actingAs($mini)->post('/agent/hierarchy', [
             'name' => 'Too High Share',
             'reference' => 'Mau NP',
-            'password' => 'Child@12345',
+            'password' => 'CH12D4',
             'coins' => 0,
             'share_percent' => 95,
             'commission_type' => 'bet_by_bet',
@@ -452,7 +452,7 @@ class AgentCommissionTest extends TestCase
         $this->actingAs($agent)->post('/agent/hierarchy', [
             'name' => 'Client From Agent',
             'reference' => 'Mau NP',
-            'password' => 'Client@12345',
+            'password' => 'CL93PX',
             'coins' => 100,
         ])->assertRedirect();
 
@@ -470,8 +470,8 @@ class AgentCommissionTest extends TestCase
             'name' => 'New Player',
             'username' => 'newplayer'.random_int(1000, 9999),
             'email' => 'new'.random_int(1000, 9999).'@example.test',
-            'password' => 'Password@123',
-            'password_confirmation' => 'Password@123',
+            'password' => 'AB12CD',
+            'password_confirmation' => 'AB12CD',
         ])->assertRedirect();
 
         $player = User::where('parent_id', $agent->id)->firstOrFail();
@@ -532,8 +532,8 @@ class AgentCommissionTest extends TestCase
             'name' => 'New Agent',
             'username' => 'newagent'.random_int(1000, 9999),
             'email' => 'agent'.random_int(1000, 9999).'@example.test',
-            'password' => 'Password@123',
-            'password_confirmation' => 'Password@123',
+            'password' => 'AB12CD',
+            'password_confirmation' => 'AB12CD',
             'commission_rate' => 7.5,
             'commission_type' => 'turnover',
             'status' => 'active',

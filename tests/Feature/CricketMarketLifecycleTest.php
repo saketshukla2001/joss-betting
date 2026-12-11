@@ -87,7 +87,7 @@ class CricketMarketLifecycleTest extends TestCase
         $this->assertSame(1.85, (float) $bet->odds);
         $this->assertSame(4900.0, (float) $player->fresh()->balance);
 
-        $this->get(route('matches.show', $match))->assertOk()->assertSee('Will India score 20 or more runs');
+        $this->actingAs($player)->get(route('matches.show', $match))->assertOk()->assertSee('Will India score 20 or more runs');
         $this->getJson(route('cricket.markets.feed'))
             ->assertOk()
             ->assertJsonPath('matches.0.runs', 18)
@@ -411,7 +411,7 @@ class CricketMarketLifecycleTest extends TestCase
 
         Cache::flush();
         Http::fake();
-        $this->getJson(route('cricket.markets.feed'))->assertOk()->assertJsonPath('matches.0.runs', 18);
+        $this->actingAs($player)->getJson(route('cricket.markets.feed'))->assertOk()->assertJsonPath('matches.0.runs', 18);
         Http::assertNothingSent();
     }
 

@@ -55,6 +55,9 @@
 }
 .admin-classic .brand__text { color: #ffffff; font-size: 1.15rem; letter-spacing: -.02em; }
 .admin-classic .brand__text span { color: var(--panel-accent); }
+.admin-classic .brand__logo { height: 40px; width: auto; display: block; border-radius: 8px; }
+/* The admin lockup is a wide banner, so it needs more room than the square mark. */
+.admin-classic .brand__logo--admin { height: 46px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 183, 77, .35); }
 .admin-classic .admin-sidebar__close { color: #fff; border-color: rgba(255, 255, 255, .3); display: none; }
 .admin-classic .admin-nav { padding: 6px 0 20px; gap: 0; overflow: visible; }
 .admin-classic .admin-nav__link {
@@ -893,3 +896,41 @@
 
 .admin-classic .stat .stat__value.text-green,
 .admin-classic .stat .stat__value.text-amber { color: #fff !important; }
+
+.admin-classic .card,
+.admin-classic .card--flat,
+.admin-classic .match-hero,
+.admin-classic .bet-slip,
+.admin-classic .selection-row {
+    background: #fff;
+    color: #252525;
+    border-color: #d8d8d8;
+    box-shadow: none;
+}
+.admin-classic .odds-btn,
+.admin-classic .selection-btn {
+    background: #f7fbf7;
+    color: #222;
+    border-color: #d5e4d5;
+}
+.admin-classic .odds-btn:hover:not(:disabled),
+.admin-classic .selection-btn:hover:not(:disabled),
+.admin-classic .odds-btn.selected,
+.admin-classic .selection-btn.selected {
+    background: #eef5ee;
+    border-color: var(--panel-primary);
+    color: #173817;
+}
+.admin-classic .odds-val,
+.admin-classic .team__score,
+.admin-classic .match-hero__score strong,
+.admin-classic .slip-selection__odds { color: var(--panel-primary); }
+.admin-classic .team__crest,
+.admin-classic .match-hero__crest {
+    background: #eef5ee;
+    color: var(--panel-primary);
+    border-color: #d5e4d5;
+}
+.admin-classic .alert--success { background: #eef8ee; color: #1e6b1e; border-color: #b9dcb9; }
+.admin-classic .alert--error { background: #fdecea; color: #b03a2e; border-color: #f0b8b0; }
+.admin-classic .alert--info { background: #e8f1fb; color: #1f6fb2; border-color: #b7d2ee; }

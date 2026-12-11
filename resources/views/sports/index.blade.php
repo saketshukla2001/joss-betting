@@ -1,4 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.client')
+
+@section('page-title', 'Sports')
 
 @section('title', $sport ? $sport->name.' betting' : 'Sportsbook')
 

@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('code', '500') · {{ $siteSettings['site_name'] ?? 'Joshexch' }}</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261113">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261211">
 </head>
 <body>
     <div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(201,255,69,.09),transparent 65%),var(--bg)">
         <div style="max-width:460px;text-align:center">
             <a class="brand" href="{{ url('/') }}" style="justify-content:center;margin-bottom:28px">
-                <span class="brand__mark">J</span>
+                <img class="brand__logo" src="{{ asset('img/brand/joshexch.png') }}" alt="{{ $siteSettings['site_name'] ?? 'Joshexch' }}" width="40" height="40">
                 <span class="brand__text">Josh<span>exch</span></span>
             </a>
             <div style="font-size:5rem;font-weight:900;letter-spacing:-.08em;color:var(--lime);line-height:1">@yield('code', '500')</div>

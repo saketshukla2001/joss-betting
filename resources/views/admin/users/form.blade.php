@@ -27,9 +27,14 @@
                         <input class="input" id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required>
                     </div>
                     <div class="field">
-                        <label for="username">Username</label>
-                        <input class="input" id="username" name="username" type="text" value="{{ old('username', $user->username) }}" {{ $editing ? 'disabled' : 'required' }} pattern="[A-Za-z0-9_\-]{4,20}">
-                        @if($editing)<div class="hint">Usernames cannot be changed.</div>@endif
+                        <label for="username">Login ID</label>
+                        @if($editing)
+                            <input class="input" id="username" type="text" value="{{ $user->username }}" disabled>
+                            <div class="hint">Login ID cannot be changed. The user signs in with this ID or their email.</div>
+                        @else
+                            <input class="input" id="username" type="text" value="Auto-generated (10 letters and digits)" disabled>
+                            <div class="hint">A unique login ID like CE23FS24SD is created when you save.</div>
+                        @endif
                     </div>
                     <div class="field">
                         <label for="email">Email</label>
@@ -70,12 +75,12 @@
                     <div class="form-grid">
                         <div class="field">
                             <label for="password">Password</label>
-                            <input class="input" id="password" name="password" type="password" required autocomplete="new-password">
+                            <input class="input" id="password" name="password" type="password" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" placeholder="6 letters and numbers" required autocomplete="new-password">
                             <div class="hint">Minimum 8 characters with letters and numbers.</div>
                         </div>
                         <div class="field">
                             <label for="password_confirmation">Confirm password</label>
-                            <input class="input" id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password">
+                            <input class="input" id="password_confirmation" name="password_confirmation" type="password" minlength="6" maxlength="6" required autocomplete="new-password">
                         </div>
                         <div class="field">
                             <label for="starting_balance">Opening balance <span class="text-muted">(optional)</span></label>

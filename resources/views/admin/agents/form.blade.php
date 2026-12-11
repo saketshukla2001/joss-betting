@@ -27,10 +27,15 @@
                         <input class="input" id="name" name="name" value="{{ old('name', $agent->name) }}" required>
                     </div>
                     <div class="field">
-                        <label for="username">Username</label>
-                        <input class="input" id="username" name="username" value="{{ old('username', $agent->username) }}" {{ $editing ? 'disabled' : 'required' }} pattern="[A-Za-z0-9_\-]{4,20}">
-                        @if($editing)<input type="hidden" name="username" value="{{ $agent->username }}">@endif
-                        @if($editing)<div class="hint">Username cannot be changed.</div>@endif
+                        <label for="username">Login ID</label>
+                        @if($editing)
+                            <input class="input" id="username" type="text" value="{{ $agent->username }}" disabled>
+                            <input type="hidden" name="username" value="{{ $agent->username }}">
+                            <div class="hint">Login ID cannot be changed. The agent signs in with this ID or their email.</div>
+                        @else
+                            <input class="input" id="username" type="text" value="Auto-generated (10 letters and digits)" disabled>
+                            <div class="hint">A unique login ID like CE23FS24SD is created when you save.</div>
+                        @endif
                     </div>
                     <div class="field">
                         <label for="email">Email</label>
@@ -78,11 +83,11 @@
                 <div class="form-grid">
                     <div class="field">
                         <label for="password">Password {{ $editing ? '(leave blank to keep)' : '' }}</label>
-                        <input class="input" id="password" name="password" type="text" minlength="5" maxlength="32" autocomplete="off" {{ $editing ? '' : 'required' }}>
+                        <input class="input" id="password" name="password" type="text" minlength="6" maxlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{6}" title="6 characters, letters and numbers only" autocomplete="off" {{ $editing ? '' : 'required' }}>
                     </div>
                     <div class="field">
                         <label for="password_confirmation">Confirm password</label>
-                        <input class="input" id="password_confirmation" name="password_confirmation" type="text" minlength="5" maxlength="32" autocomplete="off" {{ $editing ? '' : 'required' }}>
+                        <input class="input" id="password_confirmation" name="password_confirmation" type="text" minlength="6" maxlength="6" autocomplete="off" {{ $editing ? '' : 'required' }}>
                     </div>
                 </div>
 

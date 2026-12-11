@@ -82,7 +82,11 @@
                                 <td>
                                     <a class="btn btn--outline btn--sm" href="{{ route('agent.hierarchy.edit', $member) }}">Edit</a>
                                     <button class="btn btn--ghost btn--sm" type="button" data-reset-password data-username="{{ $member->username }}" data-action="{{ route('agent.hierarchy.reset-password', $member) }}">Reset password</button>
-                                    @include('partials.copy-login-actions', ['account' => $member, 'stacked' => true])
+                                    @include('partials.copy-login-actions', [
+                                        'account' => $member,
+                                        'stacked' => true,
+                                        'resetUrl' => route('agent.hierarchy.reset-password', $member),
+                                    ])
                                 </td>
                             </tr>
                         @empty

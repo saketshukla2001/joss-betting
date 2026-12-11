@@ -20,7 +20,23 @@
                 </span>
             </div>
         @empty
-            <p class="text-muted">The provider has not published an innings total yet.</p>
+            @if($score->home_final || $score->away_final)
+                @if($score->home_final)
+                    <div class="cricket-row">
+                        <span class="cricket-row__team">{{ $score->home_team ?: 'Home' }}</span>
+                        <span class="cricket-row__score">{{ $score->home_final }}</span>
+                    </div>
+                @endif
+                @if($score->away_final)
+                    <div class="cricket-row">
+                        <span class="cricket-row__team">{{ $score->away_team ?: 'Away' }}</span>
+                        <span class="cricket-row__score">{{ $score->away_final }}</span>
+                    </div>
+                @endif
+                <p class="text-muted" style="font-size:.75rem">Totals published by the provider. Verified innings are not available yet.</p>
+            @else
+                <p class="text-muted">The provider has not published an innings total yet.</p>
+            @endif
         @endforelse
 
         @if(is_array($score->latest_wicket) && !empty($score->latest_wicket['score']))

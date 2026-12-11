@@ -10,8 +10,6 @@ use App\Services\WalletService;
 use App\Support\Hierarchy;
 use App\Support\Partnership;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class HierarchyController extends Controller
@@ -69,7 +67,7 @@ class HierarchyController extends Controller
             'user' => new User(),
             'level' => $level,
             'config' => $config,
-            'suggestedPassword' => $this->suggestedPassword(),
+            'suggestedPassword' => User::generatePassword(),
             'reference' => auth()->user()->reference ?: 'Mau NP',
         ]);
     }
@@ -79,7 +77,7 @@ class HierarchyController extends Controller
         $config = Hierarchy::get($level);
         $data = $this->validated($request, null, $config);
 
-        $username = $this->usernameFromName($data['name']);
+        $username = User::generateUsername();
         $coins = round((float) ($data['coins'] ?? 0), 2);
 
         $user = User::create([
@@ -313,16 +311,24 @@ class HierarchyController extends Controller
         abort_unless($user->role === $config['role'], 404);
 
         $data = $request->validate([
-            'password' => ['nullable', 'string', 'min:5', 'max:32'],
+            'password' => User::passwordRules(false),
         ]);
 
         $password = (isset($data['password']) && $data['password'] !== '')
             ? $data['password']
-            : $this->suggestedPassword();
+            : User::generatePassword();
 
         $user->changePassword($password);
 
         OperationLog::record('PASSWORD HAS BEEN CHANGED', 'PASSWORD RESET FOR '.$user->username.' BY ['.$request->user()->agent_code.','.$request->user()->name.']', $request->user());
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'username' => $user->username,
+                'password' => $password,
+                'link' => route('login'),
+            ]);
+        }
 
         return back()->with('success', 'Password updated for '.$user->username.'. New password: '.$password);
     }
@@ -409,7 +415,7 @@ class HierarchyController extends Controller
             'session_commission_percent' => ['required', 'numeric', 'min:0', 'max:100'],
             'casino_commission_percent' => ['required', 'numeric', 'min:0', 'max:100'],
             'matka_commission_percent' => ['required', 'numeric', 'min:0', 'max:100'],
-            'password' => [$user ? 'nullable' : 'required', 'string', 'min:5', 'max:32'],
+            'password' => User::passwordRules($user === null),
         ]);
 
         foreach (['share_percent', 'commission_rate', 'session_commission_percent', 'casino_commission_percent', 'matka_commission_percent'] as $field) {
@@ -417,24 +423,6 @@ class HierarchyController extends Controller
         }
 
         return $data;
-    }
-
-    private function usernameFromName(string $name): string
-    {
-        $base = Str::slug($name, '_');
-
-        if ($base === '') {
-            $base = 'user';
-        }
-
-        $base = substr($base, 0, 16);
-        $username = $base;
-
-        while (User::where('username', $username)->exists()) {
-            $username = $base.'_'.random_int(100, 9999);
-        }
-
-        return $username;
     }
 
     private function generateCode(string $prefix): string
@@ -446,15 +434,4 @@ class HierarchyController extends Controller
         return $code;
     }
 
-    private function suggestedPassword(): string
-    {
-        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        $password = '';
-
-        for ($i = 0; $i < 6; $i++) {
-            $password .= $chars[random_int(0, strlen($chars) - 1)];
-        }
-
-        return $password;
-    }
 }

@@ -7,6 +7,7 @@ use App\Models\CricketMatchControl;
 use App\Services\Cricket\CricketBoard;
 use App\Services\Cricket\Demo\DemoMatchSimulator;
 use App\Services\Cricket\Providers\ApiCricketProvider;
+use App\Services\Cricket\Providers\CricketLiveApiProvider;
 use App\Services\Cricket\Providers\SportmonksCricketProvider;
 use App\Support\PlayState;
 use Illuminate\Support\Facades\Cache;
@@ -71,6 +72,14 @@ final class CricketMarketCycle
                 }
             }
 
+            foreach (app(CricketLiveApiProvider::class)->rows() as $row) {
+                if (($row['kind'] ?? '') === 'result') {
+                    $apiResults[] = $row;
+                } elseif (($row['kind'] ?? '') === 'live') {
+                    $rows[] = $row;
+                }
+            }
+
             $states = [];
 
             $this->index($rows, $states, true);
@@ -79,7 +88,7 @@ final class CricketMarketCycle
 
             if ($this->due()) {
                 foreach ($states as $state) {
-                    if (! PlayState::allowsBetting((string) ($state['play_state'] ?? '')) || ! empty($state['stale']) || ! is_array($state['clock'] ?? null)) {
+                    if (! PlayState::allowsQuestions((string) ($state['play_state'] ?? '')) || ! empty($state['stale']) || ! is_array($state['clock'] ?? null)) {
                         continue;
                     }
 

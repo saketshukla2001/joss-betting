@@ -85,4 +85,14 @@ final class PlayState
     {
         return $play === self::IN_PLAY;
     }
+
+    /**
+     * Questions may also be offered while play is stopped between overs or
+     * overnight: stumps and breaks still have a well-defined next over to
+     * settle against. Rain/delay interrupts have no clock, so they stay closed.
+     */
+    public static function allowsQuestions(string $play): bool
+    {
+        return in_array($play, [self::IN_PLAY, self::BREAK, self::STUMPS], true);
+    }
 }

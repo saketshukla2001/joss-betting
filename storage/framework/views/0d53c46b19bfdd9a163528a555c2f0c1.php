@@ -14,9 +14,9 @@
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
     <meta name="theme-color" content="<?php echo e($siteSettings['panel_primary'] ?? '#1e6b1e'); ?>">
     <title><?php echo $__env->yieldContent('title', 'Panel'); ?> · <?php echo e($siteSettings['site_name']); ?></title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='64' rx='10' fill='%231e6b1e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-weight='900' font-size='36' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="<?php echo e(asset('css/app.css')); ?>?v=20261118">
-    <link rel="stylesheet" href="<?php echo e(asset('css/admin-classic.css')); ?>?v=20261118">
+    <link rel="icon" type="image/png" href="<?php echo e(asset('img/brand/favicon.png')); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/app.css')); ?>?v=20261211">
+    <link rel="stylesheet" href="<?php echo e(asset('css/admin-classic.css')); ?>?v=20261211">
     <?php
         $theme = function (string $key, string $fallback) use ($siteSettings) {
             $value = $siteSettings[$key] ?? '';
@@ -39,8 +39,8 @@
     <aside class="admin-sidebar" id="admin-sidebar">
         <div class="admin-sidebar__brand">
             <a class="brand" href="<?php echo e(route('agent.dashboard')); ?>">
-                <span class="brand__mark">B</span>
-                <span class="brand__text">Bet<span>Zone</span></span>
+                <img class="brand__logo" src="<?php echo e(asset('img/brand/joshexch.png')); ?>" alt="<?php echo e($siteSettings['site_name']); ?>" width="40" height="40">
+                <span class="brand__text">Josh<span>exch</span></span>
             </a>
             <button class="icon-btn admin-sidebar__close" id="admin-sidebar-close" type="button" aria-label="Close menu">×</button>
         </div>
@@ -117,10 +117,6 @@
                 </a>
             <?php endif; ?>
 
-            <a class="admin-nav__link" href="<?php echo e(route('home')); ?>" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
-                View storefront
-            </a>
         </nav>
     </aside>
 
@@ -195,7 +191,7 @@
 <script>
 window.BETZONE = { authenticated: true, canBet: true, isAdmin: false, csrf: <?php echo json_encode(csrf_token(), 15, 512) ?> };
 </script>
-<script src="<?php echo e(asset('js/app.js')); ?>?v=20261118" defer></script>
+<script src="<?php echo e(asset('js/app.js')); ?>?v=20261211" defer></script>
 <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>

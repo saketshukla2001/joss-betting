@@ -91,7 +91,7 @@ class ClassicAdminTest extends TestCase
             'session_commission_percent' => 3,
             'casino_commission_percent' => 2,
             'matka_commission_percent' => 2,
-            'password' => 'AB12C',
+            'password' => 'AB12CD',
         ])->assertRedirect();
 
         $mini = User::where('role', 'mini_master')->firstOrFail();
@@ -132,7 +132,7 @@ class ClassicAdminTest extends TestCase
                 'session_commission_percent' => 3.5,
                 'casino_commission_percent' => 1.5,
                 'matka_commission_percent' => 1.0,
-                'password' => 'AB12C',
+                'password' => 'AB12CD',
             ])->assertRedirect();
 
             $user = User::where('name', $name)->firstOrFail();
@@ -253,8 +253,12 @@ class ClassicAdminTest extends TestCase
             ->assertSee('DEPOSIT')->assertSee('WITHDRAW')->assertSee('LOGIN REPORT')
             ->assertSee('ACCOUNT OPERATIONS')->assertSee('BLOCK ACTIONS')->assertSee('STATEMENT')
             ->assertSee('RESET PASSWORD')
-            ->assertSee('COPY LOGIN LINK')->assertSee('COPY PASSWORD')
-            ->assertSee('COPY EMAIL')->assertSee('COPY ALL');
+            ->assertSee('COPY USERNAME, PASSWORD & LINK')
+            ->assertSee('data-copy-after-save="1"', false)
+            ->assertDontSee('Password: Not set', false)
+            ->assertDontSee('COPY LOGIN LINK')
+            ->assertDontSee('COPY EMAIL')
+            ->assertDontSee('COPY ALL');
 
         $this->actingAs($admin)->post("/admin/details/mini_master/{$mini->id}/cash", [
             'direction' => 'deposit', 'amount' => 500, 'note' => 'Test deposit',
@@ -270,6 +274,15 @@ class ClassicAdminTest extends TestCase
         $oldHash = $mini->fresh()->password;
         $this->actingAs($admin)->post("/admin/details/mini_master/{$mini->id}/reset-password")->assertRedirect();
         $this->assertNotSame($oldHash, $mini->fresh()->password);
+
+        $this->actingAs($admin)->postJson("/admin/details/mini_master/{$mini->id}/reset-password", [
+            'password' => 'CP12XY',
+        ])->assertOk()->assertJson([
+            'username' => 'actionmini',
+            'password' => 'CP12XY',
+            'link' => route('login'),
+        ]);
+        $this->assertSame('CP12XY', $mini->fresh()->visible_password);
 
         $this->actingAs($admin)->get("/admin/details/mini_master/{$mini->id}/login-report")->assertOk();
         $this->actingAs($admin)->get("/admin/details/mini_master/{$mini->id}/statement")->assertOk();

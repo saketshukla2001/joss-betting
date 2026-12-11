@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ApiCricketDelivery;
+use App\Models\User;
 use App\Models\ApiCricketMatch;
 use App\Models\ApiCricketWicket;
 use App\Models\Market;
@@ -234,6 +235,14 @@ class ApiCricketSyncTest extends TestCase
         app(ApiCricketSync::class)->run(true);
 
         $sent = count(Http::recorded());
+        $this->actingAs(User::create([
+            'name' => 'Viewer',
+            'username' => 'boardviewer',
+            'email' => 'boardviewer@example.test',
+            'password' => 'Password@123',
+            'role' => 'client',
+            'status' => 'active',
+        ]));
         $response = $this->getJson(route('cricket.board'))->assertOk();
         $this->assertCount($sent, Http::recorded());
         $this->assertStringNotContainsString(self::KEY, $response->getContent());

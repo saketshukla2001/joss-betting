@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
@@ -27,23 +26,20 @@ class RegisterController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:80'],
-            'username' => [
-                'required', 'string', 'min:4', 'max:20', 'alpha_dash',
-                Rule::unique('users', 'username'),
-                Rule::notIn(['admin', 'administrator', 'support', 'root', 'system']),
-            ],
             'email' => ['required', 'email', 'max:120', Rule::unique('users', 'email')],
             'phone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+\-\s]{8,20}$/'],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => array_merge(['confirmed'], User::passwordRules()),
             'terms' => ['accepted'],
         ], [
             'terms.accepted' => 'You must accept the terms to create an account.',
         ]);
 
-        $user = DB::transaction(function () use ($data) {
+        $username = User::generateUsername();
+
+        $user = DB::transaction(function () use ($data, $username) {
             $user = User::create([
                 'name' => $data['name'],
-                'username' => $data['username'],
+                'username' => $username,
                 'email' => $data['email'],
                 'phone' => $data['phone'] ?? null,
                 'password' => $data['password'],
@@ -71,6 +67,6 @@ class RegisterController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('dashboard')
-            ->with('success', 'Welcome to '.Setting::get('site_name', 'Joshexch').'! Your account is ready.');
+            ->with('success', 'Welcome to '.Setting::get('site_name', 'Joshexch').'! Your login ID is '.$user->username.'. Sign in anytime with this ID or your email and password.');
     }
 }

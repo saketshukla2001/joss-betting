@@ -70,12 +70,13 @@
                             <td class="mono">{{ $user->agent_code }}</td>
                             <td>
                                 <a class="hierarchy-name" href="{{ route('admin.hierarchy.show', [$level, $user]) }}">
-                                    <span class="eye-icon">◉</span>{{ $user->username }}
+                                    <span class="eye-icon">◉</span>{{ $user->name }}
                                 </a>
+                                <div class="mono">{{ $user->username }}</div>
                             </td>
                             <td>{{ $user->parent ? $user->parent->agent_code.' ('.$user->parent->name.')' : '—' }}</td>
                             <td class="nowrap">{{ strtoupper($user->created_at->format('d-M-Y')) }}</td>
-                            <td class="mono">{{ $user->visible_password ?: '******' }}</td>
+                            <td class="mono" data-visible-password="{{ $user->id }}">{{ $user->visible_password ?: '******' }}</td>
                             @if($level !== 'client_master')
                                 <td>{{ rtrim(rtrim(number_format($user->share_percent, 2), '0'), '.') }} %</td>
                             @endif
@@ -112,7 +113,10 @@
                             @endif
                             <a href="{{ route('admin.hierarchy.statement', [$level, $user]) }}">STATEMENT</a>
                             <button type="button" data-reset-password data-username="{{ $user->username }}" data-action="{{ route('admin.hierarchy.reset-password', [$level, $user]) }}">RESET PASSWORD</button>
-                            @include('partials.copy-login-actions', ['account' => $user])
+                            @include('partials.copy-login-actions', [
+                                'account' => $user,
+                                'resetUrl' => route('admin.hierarchy.reset-password', [$level, $user]),
+                            ])
                             @if($level === 'agent_master')
                                 <a href="{{ route('admin.comm-report.index', ['agent' => $user->username]) }}">AGENT COMMISSION REPORT</a>
                             @endif

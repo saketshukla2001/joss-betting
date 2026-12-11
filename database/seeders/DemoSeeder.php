@@ -62,7 +62,8 @@ class DemoSeeder extends Seeder
             'username' => 'admin',
             'email' => 'admin@betzone.test',
             'phone' => '9876543210',
-            'password' => 'Admin@12345',
+            'password' => 'AD72KM',
+            'visible_password' => 'AD72KM',
             'role' => 'admin',
             'status' => 'active',
         ]);
@@ -72,7 +73,8 @@ class DemoSeeder extends Seeder
             'username' => 'demo',
             'email' => 'demo@betzone.test',
             'phone' => '9812345678',
-            'password' => 'Client@12345',
+            'password' => 'CL93PX',
+            'visible_password' => 'CL93PX',
             'role' => 'client',
             'status' => 'active',
         ]);
@@ -82,7 +84,8 @@ class DemoSeeder extends Seeder
             'username' => 'rahul',
             'email' => 'rahul@betzone.test',
             'phone' => '9822334455',
-            'password' => 'Rahul@12345',
+            'password' => 'RA72HL',
+            'visible_password' => 'RA72HL',
             'role' => 'client',
             'status' => 'active',
         ]);
@@ -92,7 +95,8 @@ class DemoSeeder extends Seeder
             'username' => 'priya',
             'email' => 'priya@betzone.test',
             'phone' => '9833445566',
-            'password' => 'Priya@12345',
+            'password' => 'PR83YA',
+            'visible_password' => 'PR83YA',
             'role' => 'client',
             'status' => 'active',
         ]);
@@ -102,7 +106,8 @@ class DemoSeeder extends Seeder
             'username' => 'vikram',
             'email' => 'vikram@betzone.test',
             'phone' => '9844556677',
-            'password' => 'Vikram@12345',
+            'password' => 'VK94AM',
+            'visible_password' => 'VK94AM',
             'role' => 'client',
             'status' => 'active',
         ]);
@@ -112,7 +117,8 @@ class DemoSeeder extends Seeder
             'username' => 'karan',
             'email' => 'karan@betzone.test',
             'phone' => '9855667788',
-            'password' => 'Karan@12345',
+            'password' => 'KR65AN',
+            'visible_password' => 'KR65AN',
             'role' => 'client',
             'status' => 'blocked',
         ]);

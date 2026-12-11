@@ -7,7 +7,7 @@
     $bettingAllowed = auth()->guest() || $canBet;
 ?>
 <article class="card match-card <?php echo e($match->status === 'live' ? 'match-card--live' : ''); ?>"
-    <?php if(in_array($match->provider, ['cricbuzz', 'api_cricket'], true)): ?>
+    <?php if(in_array($match->provider, ['cricbuzz', 'api_cricket', 'cricketliveapi'], true)): ?>
         data-cricket-market-live
         data-match-id="<?php echo e($match->id); ?>"
         data-endpoint="<?php echo e(route('cricket.markets.feed')); ?>"
@@ -46,8 +46,8 @@
         </div>
     </div>
 
-    <?php if(in_array($match->provider, ['cricbuzz', 'api_cricket'], true)): ?>
-        <p class="text-muted" data-cricket-score style="font-size:.78rem;margin:0 0 8px">Waiting for the cached score.</p>
+    <?php if(in_array($match->provider, ['cricbuzz', 'api_cricket', 'cricketliveapi'], true)): ?>
+        <p class="text-muted" data-cricket-score style="font-size:.78rem;margin:0 0 8px"><?php echo e($match->status === 'live' ? 'Live score loading…' : 'Not started'); ?></p>
     <?php endif; ?>
 
     <div class="match-card__markets">
@@ -86,7 +86,7 @@
         <a class="link-more" href="<?php echo e(route('matches.show', $match)); ?>">All markets →</a>
     </div>
 </article>
-<?php if(in_array($match->provider, ['cricbuzz', 'api_cricket'], true)): ?>
+<?php if(in_array($match->provider, ['cricbuzz', 'api_cricket', 'cricketliveapi'], true)): ?>
     <?php echo $__env->make('partials.cricket-market-script', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 <?php endif; ?>
 <?php /**PATH /Applications/XAMPP/xamppfiles/htdocs/joss_beting/resources/views/partials/match-card.blade.php ENDPATH**/ ?>

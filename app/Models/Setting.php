@@ -57,6 +57,7 @@ class Setting extends Model
         'cricket_ai_templates' => 'runs_by_over,over_runs,wicket_in_over',
         'cricket_sportmonks_enabled' => '0',
         'cricket_api_cricket_enabled' => '1',
+        'cricket_live_api_enabled' => '0',
     ];
 
     public static function allCached(): array

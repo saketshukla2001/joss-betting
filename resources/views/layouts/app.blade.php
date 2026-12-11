@@ -13,8 +13,8 @@
     <meta name="theme-color" content="#070b12">
     <title>@yield('title', $siteSettings['site_name']) · {{ $siteSettings['tagline'] }}</title>
     <meta name="description" content="@yield('meta_description', $siteSettings['site_name'].' — '.$siteSettings['tagline'])">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23c9ff45%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2236%22 fill=%22%23132000%22>B</text></svg>">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261122">
+    <link rel="icon" type="image/png" href="{{ asset('img/brand/favicon.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261211">
     @stack('head')
 </head>
 <body>
@@ -22,7 +22,7 @@
     <header class="topbar">
         <div class="container topbar__inner">
             <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteSettings['site_name'] }} home">
-                <span class="brand__mark">J</span>
+                <img class="brand__logo" src="{{ asset('img/brand/joshexch.png') }}" alt="{{ $siteSettings['site_name'] }}" width="40" height="40">
                 <span class="brand__text">Josh<span>exch</span></span>
             </a>
 
@@ -118,8 +118,8 @@
             <div class="footer__grid">
                 <div>
                     <a class="brand" href="{{ route('home') }}">
-                        <span class="brand__mark">J</span>
-                        <span class="brand__text">Josh<span>exch</span></span>
+                <img class="brand__logo" src="{{ asset('img/brand/joshexch.png') }}" alt="{{ $siteSettings['site_name'] }}" width="40" height="40">
+                <span class="brand__text">Josh<span>exch</span></span>
                     </a>
                     <p class="mt-14">{{ $siteSettings['tagline'] }}. Built as a fully working Laravel + MySQL sportsbook demo — no casino, no matka, just sports markets.</p>
                     <div class="responsible">18+ · PLAY RESPONSIBLY</div>
@@ -270,7 +270,7 @@ window.BETZONE = {
     maxStake: @json((float) $siteSettings['max_stake'])
 };
 </script>
-<script src="{{ asset('js/app.js') }}?v=20261122" defer></script>
+<script src="{{ asset('js/app.js') }}?v=20261211" defer></script>
 @stack('scripts')
 </body>
 </html>

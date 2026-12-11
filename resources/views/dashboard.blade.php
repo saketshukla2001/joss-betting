@@ -1,4 +1,7 @@
-@extends('layouts.app')
+@extends('layouts.client')
+
+@section('page-title', 'Dashboard')
+@section('page-subtitle', auth()->user()->username)
 
 @section('title', 'Dashboard')
 

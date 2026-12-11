@@ -1,4 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.client')
+
+@section('page-title', 'Match')
 
 @section('title', $match->label)
 
@@ -71,12 +73,16 @@
                     </div>
                 </section>
 
-                @if(in_array($match->provider, ['cricbuzz', 'demo', 'api_cricket'], true))
+                @if(in_array($match->provider, ['cricbuzz', 'demo', 'api_cricket', 'cricketliveapi'], true))
                     @include('partials.cricket-market-live', ['match' => $match])
                 @endif
 
                 @if($match->provider === 'api_cricket' && ! empty($apiScore))
                     @include('partials.api-cricket-score', ['score' => $apiScore])
+                @endif
+
+                @if($match->provider === 'cricketliveapi' && ! empty($cricketLiveScore))
+                    @include('partials.cricketliveapi-score', ['score' => $cricketLiveScore])
                 @endif
 
                 <div class="section-head">

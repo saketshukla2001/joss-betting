@@ -118,22 +118,24 @@
     return ok ? Promise.resolve() : Promise.reject();
   }
 
-  $$('[data-copy]').forEach((button) => {
-    button.addEventListener('click', async (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const value = button.dataset.copy || '';
-      if (!value.trim()) {
-        toast(button.dataset.copyEmpty || 'Nothing to copy', 'error');
-        return;
-      }
-      try {
-        await copyText(value);
-        toast('Copied');
-      } catch (error) {
-        toast('Could not copy', 'error');
-      }
-    });
+  window.betzoneCopy = copyText;
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-copy]');
+    if (!button || button.hasAttribute('data-copy-after-save')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const value = button.dataset.copy || '';
+    if (!value.trim()) {
+      toast(button.dataset.copyEmpty || 'Nothing to copy', 'error');
+      return;
+    }
+    try {
+      await copyText(value);
+      toast(button.dataset.copyToast || 'Copied');
+    } catch (error) {
+      toast('Could not copy', 'error');
+    }
   });
 
   /* Wallet method fields */
@@ -266,13 +268,34 @@
     saveSlip();
   }
 
+  function walletBalance() {
+    if (Number.isFinite(Number(B.balance))) return Number(B.balance);
+    const el = $('[data-balance]');
+    if (!el) return null;
+    const amount = Number(String(el.textContent).replace(/[^0-9.]/g, ''));
+    return Number.isFinite(amount) ? amount : null;
+  }
+
   function updateReturn() {
     if (!slip || !slipReturn) return;
     const stake = Number(slipStake ? slipStake.value : 0) || 0;
     const odds = Number(slip.odds) || 0;
+    const balance = walletBalance();
+    const overBalance = balance !== null && stake > balance;
     slip.stake = stake;
     slipReturn.textContent = currency + fmt(stake * odds);
-    if (slipPlace) slipPlace.disabled = !slip.available;
+    if (slipPlace) slipPlace.disabled = !slip.available || overBalance;
+    if (slipError) {
+      if (overBalance) {
+        slipError.textContent = 'Amount is more than your balance.';
+        slipError.dataset.reason = 'balance';
+        slipError.classList.add('show');
+      } else if (slipError.dataset.reason === 'balance') {
+        slipError.textContent = '';
+        delete slipError.dataset.reason;
+        slipError.classList.remove('show');
+      }
+    }
     saveSlip();
   }
 
@@ -353,6 +376,16 @@
         }
         return;
       }
+      const balance = walletBalance();
+      if (balance !== null && stake > balance) {
+        if (slipError) {
+          slipError.textContent = 'Amount is more than your balance.';
+          slipError.dataset.reason = 'balance';
+          slipError.classList.add('show');
+        }
+        if (slipPlace) slipPlace.disabled = true;
+        return;
+      }
 
       const original = slipPlace.textContent;
       slipPlace.disabled = true;
@@ -387,6 +420,7 @@
         }
 
         toast(data.message || 'Bet placed successfully');
+        if (data.balance !== undefined) B.balance = Number(data.balance);
         $$('[data-balance]').forEach((el) => { el.textContent = currency + fmt(data.balance); });
         $$('[data-exposure]').forEach((el) => { el.textContent = currency + fmt(data.exposure); });
         slip = null;
@@ -400,8 +434,9 @@
           slipError.classList.add('show');
         }
       } finally {
-        slipPlace.disabled = false;
         slipPlace.textContent = original;
+        if (slip) updateReturn();
+        else slipPlace.disabled = false;
       }
     });
   }

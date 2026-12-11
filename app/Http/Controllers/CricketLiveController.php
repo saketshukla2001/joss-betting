@@ -6,6 +6,7 @@ use App\Services\Cricket\CricbuzzCricketService;
 use App\Services\Cricket\CricketBoard;
 use App\Services\Cricket\Demo\DemoMatchSimulator;
 use App\Services\Cricket\Providers\ApiCricketProvider;
+use App\Services\Cricket\Providers\CricketLiveApiProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -106,6 +107,18 @@ class CricketLiveController extends Controller
         $results = is_array($payload['results'] ?? null) ? $payload['results'] : [];
 
         foreach (app(ApiCricketProvider::class)->cards() as $row) {
+            $kind = $row['kind'] ?? 'live';
+
+            if ($kind === 'result') {
+                $results[] = $row;
+            } elseif ($kind === 'upcoming') {
+                $upcoming[] = $row;
+            } else {
+                $live[] = $row;
+            }
+        }
+
+        foreach (app(CricketLiveApiProvider::class)->cards() as $row) {
             $kind = $row['kind'] ?? 'live';
 
             if ($kind === 'result') {

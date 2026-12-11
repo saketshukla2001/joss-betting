@@ -10,3 +10,5 @@ Artisan::command('inspire', function () {
 
 Schedule::command('cricket:markets')->everyMinute()->withoutOverlapping();
 Schedule::command('cricket:api-sync')->everyMinute()->withoutOverlapping();
+// Quota-gated: the command refuses to run more often than CRICKETLIVEAPI_POLL_SECONDS.
+Schedule::command('cricket:live-api-sync')->everyTwoMinutes()->withoutOverlapping();
